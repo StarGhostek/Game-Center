@@ -591,6 +591,7 @@
     let posBuf = null, uvBuf = null, shadeBuf = null, idxBuf = null, idxCount = 0, indexType = null;
     let lineBuf = null;
     let cloudProgram = null, cloudTex = null, cloudPosBuf = null, cloudUvBuf = null;
+    let atlasTex = null;
 
     function compile(kind, src) {
       const sh = gl.createShader(kind);
@@ -679,6 +680,7 @@
       atlasLoaded = true;
       if (gl) {
         const tex = gl.createTexture();
+        atlasTex = tex;
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlasCanvas);
@@ -1468,6 +1470,7 @@
 
       gl.useProgram(texProgram);
       gl.uniformMatrix4fv(gl.getUniformLocation(texProgram, "uMVP"), false, mvp);
+      if (atlasTex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, atlasTex); }
       const aPos = gl.getAttribLocation(texProgram, "aPos");
       const aUv = gl.getAttribLocation(texProgram, "aUv");
       const aShade = gl.getAttribLocation(texProgram, "aShade");
