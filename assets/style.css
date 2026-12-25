@@ -678,3 +678,83 @@ html { scroll-behavior: smooth; }
   .legacy-item-name { bottom: 104px; }
 }
 
+/* ---- Legacy title: rotating panorama cube + PS4-style menu ---- */
+.legacy-main-screen { justify-content: flex-start; }
+.legacy-main-screen::before {
+  background: linear-gradient(to bottom, rgba(0,0,0,.14), transparent 30%, transparent 60%, rgba(0,0,0,.4));
+  filter: none;
+  z-index: 1;
+}
+.legacy-main-screen > *:not(.legacy-pano) { z-index: 2; }
+.legacy-pano {
+  position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none;
+  perspective: 230vmax;
+}
+.legacy-pano-cube {
+  position: absolute; left: 50%; top: 50%;
+  width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax;
+  transform-style: preserve-3d;
+  animation: legacy-pano-spin 170s linear infinite;
+  will-change: transform;
+}
+@keyframes legacy-pano-spin {
+  from { transform: rotateX(-5deg) rotateY(0deg); }
+  to   { transform: rotateX(-5deg) rotateY(360deg); }
+}
+.legacy-pano-face {
+  position: absolute; inset: 0;
+  background-size: 100% 100%; background-repeat: no-repeat;
+}
+.pf0 { background-image: url("minecraft/textures/gui/title/background/panorama_0.png"); transform: translateZ(-110vmax) scale(1.004); }
+.pf1 { background-image: url("minecraft/textures/gui/title/background/panorama_1.png"); transform: rotateY(-90deg) translateZ(-110vmax) scale(1.004); }
+.pf2 { background-image: url("minecraft/textures/gui/title/background/panorama_2.png"); transform: rotateY(180deg) translateZ(-110vmax) scale(1.004); }
+.pf3 { background-image: url("minecraft/textures/gui/title/background/panorama_3.png"); transform: rotateY(90deg) translateZ(-110vmax) scale(1.004); }
+.pf4 { background-image: url("minecraft/textures/gui/title/background/panorama_4.png"); transform: rotateX(-90deg) translateZ(-110vmax) scale(1.004); }
+.pf5 { background-image: url("minecraft/textures/gui/title/background/panorama_5.png"); transform: rotateX(90deg) translateZ(-110vmax) scale(1.004); }
+@media (prefers-reduced-motion: reduce) { .legacy-pano-cube { animation: none; } }
+
+.legacy-logo-wrap { position: relative; margin-top: 5vh; width: min(580px, 88%); }
+.legacy-main-screen .legacy-logo {
+  width: 100%; height: auto; aspect-ratio: auto; object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(4px 4px 0 rgba(0,0,0,.4));
+}
+.legacy-edition {
+  margin-top: 4px;
+  color: #fff; font-weight: 800; letter-spacing: 3px;
+  font-size: clamp(11px, 1.9vw, 16px);
+  text-shadow: 2px 2px 0 rgba(0,0,0,.65);
+}
+.legacy-main-screen .legacy-splash {
+  top: auto; right: -5%; bottom: 4%;
+  transform-origin: left center;
+  animation: legacy-splash-pulse .55s ease-in-out infinite alternate;
+}
+@keyframes legacy-splash-pulse {
+  from { transform: rotate(-18deg) scale(1); }
+  to   { transform: rotate(-18deg) scale(1.09); }
+}
+.legacy-main-screen .legacy-btn {
+  width: min(360px, 84%);
+  background: linear-gradient(rgba(38,38,38,.62), rgba(12,12,12,.72));
+  border: 1px solid rgba(255,255,255,.4);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.35);
+  text-shadow: 2px 2px 0 rgba(0,0,0,.6);
+}
+.legacy-main-screen .legacy-btn:hover, .legacy-main-screen .legacy-btn:focus-visible {
+  background: linear-gradient(rgba(120,150,200,.5), rgba(70,95,145,.55));
+  color: #fff;
+}
+.legacy-main-screen .legacy-btn:first-of-type { margin-top: 4.5vh; }
+.legacy-menu-foot {
+  position: absolute; left: 12px; right: 12px; bottom: 8px; z-index: 2;
+  display: flex; justify-content: space-between; gap: 12px;
+  color: rgba(255,255,255,.82); font-size: 11px; text-shadow: 1px 1px 0 rgba(0,0,0,.7);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .legacy-logo-wrap { margin-top: 3vh; }
+  .legacy-main-screen .legacy-splash { right: -2%; }
+  .legacy-main-screen .legacy-btn:first-of-type { margin-top: 3vh; }
+}
+
