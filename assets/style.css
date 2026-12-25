@@ -686,32 +686,7 @@ html { scroll-behavior: smooth; }
   z-index: 1;
 }
 .legacy-main-screen > *:not(.legacy-pano) { z-index: 2; }
-.legacy-pano {
-  position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none;
-  perspective: 230vmax;
-}
-.legacy-pano-cube {
-  position: absolute; left: 50%; top: 50%;
-  width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax;
-  transform-style: preserve-3d;
-  animation: legacy-pano-spin 170s linear infinite;
-  will-change: transform;
-}
-@keyframes legacy-pano-spin {
-  from { transform: rotateX(-5deg) rotateY(0deg); }
-  to   { transform: rotateX(-5deg) rotateY(360deg); }
-}
-.legacy-pano-face {
-  position: absolute; inset: 0;
-  background-size: 100% 100%; background-repeat: no-repeat;
-}
-.pf0 { background-image: url("minecraft/textures/gui/title/background/panorama_0.png"); transform: translateZ(-110vmax) scale(1.004); }
-.pf1 { background-image: url("minecraft/textures/gui/title/background/panorama_1.png"); transform: rotateY(-90deg) translateZ(-110vmax) scale(1.004); }
-.pf2 { background-image: url("minecraft/textures/gui/title/background/panorama_2.png"); transform: rotateY(180deg) translateZ(-110vmax) scale(1.004); }
-.pf3 { background-image: url("minecraft/textures/gui/title/background/panorama_3.png"); transform: rotateY(90deg) translateZ(-110vmax) scale(1.004); }
-.pf4 { background-image: url("minecraft/textures/gui/title/background/panorama_4.png"); transform: rotateX(-90deg) translateZ(-110vmax) scale(1.004); }
-.pf5 { background-image: url("minecraft/textures/gui/title/background/panorama_5.png"); transform: rotateX(90deg) translateZ(-110vmax) scale(1.004); }
-@media (prefers-reduced-motion: reduce) { .legacy-pano-cube { animation: none; } }
+
 
 .legacy-logo-wrap { position: relative; margin-top: 5vh; width: min(580px, 88%); }
 .legacy-main-screen .legacy-logo {
@@ -792,3 +767,19 @@ html { scroll-behavior: smooth; }
   .legacy-main-screen .legacy-btn { font-size: 11px; }
 }
 
+/* ---- Panorama w tle menu: szeroki pas z dostawionego obrazka (obrót jak kamera) ---- */
+.legacy-pano-track {
+  position: absolute; top: 0; left: 0; height: 100%; width: 200%;
+  display: flex;
+  animation: legacy-pano-scroll 80s linear infinite;
+}
+.legacy-pano-copy {
+  flex: 0 0 50%; height: 100%;
+  background-image: url("minecraft/textures/gui/title/background/panorama-strip.webp");
+  background-size: cover; background-position: center center; background-repeat: no-repeat;
+}
+@keyframes legacy-pano-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) { .legacy-pano-track { animation: none; } }

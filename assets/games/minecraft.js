@@ -275,13 +275,9 @@
 
         <div class="legacy-overlay legacy-main-screen">
           <div class="legacy-pano" aria-hidden="true">
-            <div class="legacy-pano-cube">
-              <div class="legacy-pano-face pf0"></div>
-              <div class="legacy-pano-face pf1"></div>
-              <div class="legacy-pano-face pf2"></div>
-              <div class="legacy-pano-face pf3"></div>
-              <div class="legacy-pano-face pf4"></div>
-              <div class="legacy-pano-face pf5"></div>
+            <div class="legacy-pano-track">
+              <div class="legacy-pano-copy"></div>
+              <div class="legacy-pano-copy"></div>
             </div>
           </div>
           <div class="legacy-logo-wrap">
