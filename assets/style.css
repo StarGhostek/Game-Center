@@ -242,3 +242,120 @@ h2.game-title {
   padding: 16px;
   border-top: 1px solid var(--line);
 }
+
+/* Main page foundation */
+html { scroll-behavior: smooth; }
+
+.topbar { flex-wrap: wrap; }
+
+.main-nav {
+  margin-left: auto;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.main-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color .15s ease;
+}
+.main-nav a:hover { color: var(--accent-soft); }
+
+.hero {
+  text-align: center;
+  padding: 26px 0 6px;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--accent-soft);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: 12px;
+  font-weight: 700;
+}
+.hero-title {
+  margin: 12px 0;
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.1;
+}
+.hero-desc {
+  margin: 0 auto;
+  max-width: 630px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.badge-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.badge {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 13px;
+}
+
+.section { margin-top: 42px; }
+.section-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+.section-desc {
+  margin: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+.info-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.info-card .icon { font-size: 30px; line-height: 1; }
+.info-card h3 { margin: 12px 0 7px; font-size: 16px; }
+.info-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.info-card code { color: var(--accent-soft); }
+
+.footer a {
+  color: var(--accent-soft);
+  text-decoration: none;
+}
+.footer a:hover { text-decoration: underline; }
+
+/* Small screens: keep boards usable on phones */
+@media (max-width: 640px) {
+  .topbar { padding: 16px; }
+  .main-nav { margin-left: 0; }
+  .menu { padding: 24px 16px 12px; }
+  .section { margin-top: 34px; }
+  .board {
+    grid-template-columns: repeat(3, min(84px, 26vw));
+    grid-template-rows: repeat(3, min(84px, 26vw));
+  }
+  .memory {
+    grid-template-columns: repeat(4, min(72px, 20vw));
+    grid-template-rows: repeat(4, min(72px, 20vw));
+  }
+  .choice {
+    width: min(84px, 26vw);
+    height: min(84px, 26vw);
+    font-size: 36px;
+  }
+}
