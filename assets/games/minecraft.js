@@ -274,8 +274,21 @@
         </div>
 
         <div class="legacy-overlay legacy-main-screen">
-          <img class="legacy-logo" src="assets/minecraft/textures/gui/title/minecraft.png" alt="Minecraft">
-          <div class="legacy-splash"></div>
+          <div class="legacy-pano" aria-hidden="true">
+            <div class="legacy-pano-cube">
+              <div class="legacy-pano-face pf0"></div>
+              <div class="legacy-pano-face pf1"></div>
+              <div class="legacy-pano-face pf2"></div>
+              <div class="legacy-pano-face pf3"></div>
+              <div class="legacy-pano-face pf4"></div>
+              <div class="legacy-pano-face pf5"></div>
+            </div>
+          </div>
+          <div class="legacy-logo-wrap">
+            <img class="legacy-logo" src="assets/minecraft/textures/gui/title/logo.png" alt="Minecraft">
+            <div class="legacy-splash"></div>
+          </div>
+          <div class="legacy-edition">PLAYSTATION®4 EDITION</div>
           <button type="button" class="legacy-btn" data-action="play">Play Game</button>
           <button type="button" class="legacy-btn" data-action="mini">Mini Games</button>
           <button type="button" class="legacy-btn" data-action="leaderboards">Leaderboards</button>
@@ -284,6 +297,7 @@
           <button type="button" class="legacy-btn" data-action="launch">Launch New Minecraft</button>
           <p class="legacy-menu-msg"></p>
           <div class="legacy-select-hint">✕ Select</div>
+          <div class="legacy-menu-foot"><span>Minecraft: PlayStation®4 Edition</span><span>© Mojang AB</span></div>
         </div>
 
         <div class="legacy-overlay dark legacy-hidden legacy-setup-screen">
