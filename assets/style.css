@@ -359,3 +359,70 @@ html { scroll-behavior: smooth; }
     font-size: 36px;
   }
 }
+
+/* Minecraft */
+.game-stage:has(> .mc-panel) { max-width: 880px; }
+.mc-panel { gap: 12px; }
+.mc-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #87bfe8;
+  touch-action: none;
+  cursor: pointer;
+  outline: none;
+}
+.mc-canvas:focus { border-color: var(--accent); }
+.mc-hotbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.mc-slot {
+  min-width: 76px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 8px 6px 6px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: border-color .12s ease, background .12s ease;
+}
+.mc-slot:hover { background: var(--card-hover); }
+.mc-slot.selected {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.mc-slot small { color: var(--muted); font-size: 11px; }
+.mc-swatch {
+  width: 28px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, .4);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .18);
+}
+.mc-pad {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.mc-pad .btn { padding: 8px 16px; }
+.mc-help {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .mc-slot { min-width: 62px; font-size: 11px; }
+}
