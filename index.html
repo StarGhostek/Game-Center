@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Center</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button id="backBtn" class="back-btn" hidden>&larr; Menu</button>
+    <h1 class="logo">🎮 Game Center</h1>
+  </header>
+
+  <main id="menu" class="menu">
+    <p class="subtitle">Wybierz grę i zacznij zabawę</p>
+    <div id="gameGrid" class="game-grid"></div>
+  </main>
+
+  <section id="game" class="game" hidden>
+    <div id="gameStage" class="game-stage"></div>
+  </section>
+
+  <footer class="footer">Prosty centrum gier &middot; vanilla JS</footer>
+
+  <script src="assets/games/tictactoe.js"></script>
+  <script src="assets/games/rps.js"></script>
+  <script src="assets/games/memory.js"></script>
+  <script src="assets/games/snake.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
