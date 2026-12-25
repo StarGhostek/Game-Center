@@ -786,3 +786,9 @@ html { scroll-behavior: smooth; }
   to   { transform: translateX(-50%); }
 }
 @media (prefers-reduced-motion: reduce) { .legacy-pano-track { animation: none; } }
+.mc-heart{display:inline-block;width:18px;height:18px;background-size:contain;background-repeat:no-repeat;background-position:center;image-rendering:pixelated;vertical-align:top}
+.mc-heart.full{background-image:url("minecraft/textures/gui/hearts_full.png")}
+.mc-heart.half{background-image:url("minecraft/textures/gui/hearts_half.png")}
+.mc-heart.empty{background-image:url("minecraft/textures/gui/hearts_empty.png")}
+.mc-food{display:inline-block;width:18px;height:18px;background-image:url("minecraft/textures/gui/hunger.png");background-size:contain;background-repeat:no-repeat;background-position:center;image-rendering:pixelated;vertical-align:top}
+.mc-food.half{opacity:.55}.mc-food.empty{opacity:.22}
