@@ -12,7 +12,7 @@ Proste menu wyboru gier z czterema grywalnymi grami.
 - ✌️ **Kamień, papier, nożyce** — gra z komputerem
 - 🃏 **Memory** — znajdź pary
 - 🐍 **Wąż** — strzałki / swipe
-- ⛏️ **Minecraft** — kop i buduj w świecie z klocków
+- ⛏️ **Minecraft: Legacy Edition** — konsolowe menu, ekwipunek/craftowanie i budowanie w pierwszej osobie
 
 ## Uruchomienie lokalnie
 
