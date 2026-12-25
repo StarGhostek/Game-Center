@@ -50,6 +50,21 @@
     redstone_block: { name: "Blok redstone", icon: "redstone_block", faces: { all: "redstone_block" }, hard: 2.4, tool: "pickaxe", drop: "redstone_block" },
     lapis_block: { name: "Blok lapisu", icon: "lapis_block", faces: { all: "lapis_block" }, hard: 2.4, tool: "pickaxe", drop: "lapis_block" },
     coal_block: { name: "Blok węgla", icon: "coal_block", faces: { all: "coal_block" }, hard: 2.4, tool: "pickaxe", drop: "coal_block" },
+    netherrack: { name: "Netherrack", icon: "netherrack", faces: { all: "netherrack" }, hard: 0.4, tool: "pickaxe", drop: "netherrack" },
+    terracotta: { name: "Terakota", icon: "terracotta", faces: { all: "terracotta" }, hard: 1.4, tool: "pickaxe", drop: "terracotta" },
+    sponge: { name: "Gąbka", icon: "sponge", faces: { all: "sponge" }, hard: 0.6, drop: "sponge" },
+    carved_pumpkin: { name: "Wydrążona dynia", icon: "pumpkin_carved", faces: { top: "pumpkin_top", bottom: "pumpkin_top", side: "pumpkin_side", front: "pumpkin_carved" }, hard: 0.8, tool: "axe", drop: "carved_pumpkin" },
+    jack_o_lantern: { name: "Lampka z dyni", icon: "jack_o_lantern", faces: { top: "pumpkin_top", bottom: "pumpkin_top", side: "pumpkin_side", front: "jack_o_lantern" }, hard: 0.8, tool: "axe", drop: "jack_o_lantern", emissive: true },
+    wool_red: { name: "Czerwona wełna", icon: "wool_red", faces: { all: "wool_red" }, hard: 0.4, tool: "sword", drop: "wool_red" },
+    wool_pink: { name: "Różowa wełna", icon: "wool_pink", faces: { all: "wool_pink" }, hard: 0.4, tool: "sword", drop: "wool_pink" },
+    wool_green: { name: "Zielona wełna", icon: "wool_green", faces: { all: "wool_green" }, hard: 0.4, tool: "sword", drop: "wool_green" },
+    wool_lime: { name: "Limonkowa wełna", icon: "wool_lime", faces: { all: "wool_lime" }, hard: 0.4, tool: "sword", drop: "wool_lime" },
+    wool_yellow: { name: "Żółta wełna", icon: "wool_yellow", faces: { all: "wool_yellow" }, hard: 0.4, tool: "sword", drop: "wool_yellow" },
+    wool_blue: { name: "Niebieska wełna", icon: "wool_blue", faces: { all: "wool_blue" }, hard: 0.4, tool: "sword", drop: "wool_blue" },
+    wool_purple: { name: "Fioletowa wełna", icon: "wool_purple", faces: { all: "wool_purple" }, hard: 0.4, tool: "sword", drop: "wool_purple" },
+    wool_magenta: { name: "Magenta wełna", icon: "wool_magenta", faces: { all: "wool_magenta" }, hard: 0.4, tool: "sword", drop: "wool_magenta" },
+    wool_cyan: { name: "Cyjanowa wełna", icon: "wool_cyan", faces: { all: "wool_cyan" }, hard: 0.4, tool: "sword", drop: "wool_cyan" },
+    wool_orange: { name: "Pomarańczowa wełna", icon: "wool_orange", faces: { all: "wool_orange" }, hard: 0.4, tool: "sword", drop: "wool_orange" },
   };
   const BLOCK_ORDER = Object.keys(BLOCK_DEFS);
   const B = {}; BLOCK_ORDER.forEach((id, i) => { B[id] = i + 1; });
@@ -91,8 +106,8 @@
   addItem("gold_ingot", "Sztabka złota", TEXI + "gold_ingot.png");
   addItem("diamond", "Diament", TEXI + "diamond.png");
   addItem("emerald", "Szmaragd", TEXI + "emerald.png");
-  addItem("redstone", "Redstone", TEXB + "redstone_ore.png");
-  addItem("lapis", "Lapis lazuli", TEXB + "lapis_ore.png");
+  addItem("redstone", "Redstone", TEXI + "redstone.png");
+  addItem("lapis", "Lapis lazuli", TEXI + "lapis.png");
   addItem("flint", "Krzemień", TEXI + "flint.png");
   addItem("gunpowder", "Proch", TEXI + "gunpowder.png");
   addItem("feather", "Pióro", TEXI + "feather.png");
@@ -136,10 +151,10 @@
     { id: "misc", name: "Różne", icon: "stick" },
   ];
   const PALETTE = {
-    structures: ["grass","dirt","stone","cobblestone","mossy_cobblestone","bedrock","sand","gravel","oak_log","oak_leaves","oak_planks","glass","brick","stone_bricks","mossy_stone_bricks","sandstone","snow","ice","soul_sand","clay","crafting_table","furnace","bookshelf","glowstone","obsidian","pumpkin","melon","hay","diamond_block","gold_block","iron_block","emerald_block","coal_block"],
+    structures: ["grass","dirt","stone","cobblestone","mossy_cobblestone","bedrock","sand","gravel","oak_log","oak_leaves","oak_planks","glass","brick","stone_bricks","mossy_stone_bricks","sandstone","snow","ice","soul_sand","clay","crafting_table","furnace","bookshelf","glowstone","obsidian","pumpkin","melon","hay","diamond_block","gold_block","iron_block","emerald_block","coal_block","netherrack","terracotta","sponge","wool_red","wool_pink","wool_green","wool_lime","wool_yellow","wool_blue","wool_purple","wool_magenta","wool_cyan","wool_orange"],
     tools: ["wood_pickaxe","stone_pickaxe","iron_pickaxe","diamond_pickaxe","gold_pickaxe","wood_axe","stone_axe","iron_axe","diamond_axe","wood_shovel","stone_shovel","iron_shovel","diamond_shovel","wood_sword","stone_sword","iron_sword","diamond_sword","gold_sword","bow","arrow","flint_and_steel","shears","fishing_rod"],
     food: ["apple","golden_apple","bread","beef_cooked","porkchop_cooked","chicken_cooked","carrot","potato_baked","cookie","melon"],
-    mechanisms: ["tnt","redstone_block","lapis_block","glowstone","obsidian","iron_block"],
+    mechanisms: ["tnt","redstone_block","lapis_block","glowstone","obsidian","iron_block","jack_o_lantern","carved_pumpkin"],
     misc: ["stick","coal","charcoal","iron_ingot","gold_ingot","diamond","emerald","redstone","lapis","flint","gunpowder","feather","bone","string","wheat","seeds_wheat","egg","bucket_water","bucket_milk","bucket_lava","coal_ore","iron_ore","gold_ore","diamond_ore","redstone_ore","lapis_ore","emerald_ore"],
   };
 
@@ -156,6 +171,10 @@
   addRecipe("glass", 4, [["sand", "sand"], ["sand", "sand"]], "structures");
   addRecipe("stick", 4, [["oak_planks"], ["oak_planks"]], "tools");
   addRecipe("tnt", 1, [["gunpowder", "sand", "gunpowder"], ["sand", "gunpowder", "sand"], ["gunpowder", "sand", "gunpowder"]], "mechanisms", true);
+  addRecipe("terracotta", 1, [["clay", "clay"], ["clay", "clay"]], "structures", true);
+  addRecipe("shears", 1, [[null, "iron_ingot"], ["iron_ingot", null]], "tools");
+  addRecipe("carved_pumpkin", 1, [["pumpkin", "shears"]], "structures", true);
+  addRecipe("jack_o_lantern", 1, [["carved_pumpkin", "glowstone"]], "mechanisms", true);
   addRecipe("redstone_block", 1, [["redstone", "redstone", "redstone"], ["redstone", "redstone", "redstone"], ["redstone", "redstone", "redstone"]], "mechanisms", true);
   addRecipe("golden_apple", 1, [["gold_ingot", "gold_ingot", "gold_ingot"], ["gold_ingot", "apple", "gold_ingot"], ["gold_ingot", "gold_ingot", "gold_ingot"]], "food", true);
   [["iron_block", "iron_ingot"], ["gold_block", "gold_ingot"], ["diamond_block", "diamond"], ["emerald_block", "emerald"], ["lapis_block", "lapis"], ["coal_block", "coal"]].forEach(([out, mat]) => {
@@ -738,6 +757,7 @@
             const r = rng();
             if (depth > 6 && r < 0.0012) id = B.diamond_ore;
             else if (depth > 5 && r < 0.002) id = B.emerald_ore;
+            else if (depth > 7 && r < 0.0045) id = B.netherrack;
             else if (depth > 4 && r < 0.005) id = B.redstone_ore;
             else if (depth > 3 && r < 0.004) id = B.lapis_ore;
             else if (depth > 2 && r < 0.008) id = B.iron_ore;
@@ -1072,16 +1092,16 @@
     function updateHUD() {
       let h = "";
       for (let i = 0; i < 10; i++) {
-        if (health >= (i + 1) * 2) h += "<span>❤️</span>";
-        else if (health === i * 2 + 1) h += "<span>💔</span>";
-        else h += '<span style="opacity:.35">🖤</span>';
+        if (health >= (i + 1) * 2) h += '<span class="mc-heart full"></span>';
+        else if (health === i * 2 + 1) h += '<span class="mc-heart half"></span>';
+        else h += '<span class="mc-heart empty"></span>';
       }
       heartsEl.innerHTML = h;
       let hu = "";
       for (let i = 0; i < 10; i++) {
-        if (hunger >= (i + 1) * 2) hu += "<span>🍗</span>";
-        else if (hunger === i * 2 + 1) hu += '<span style="opacity:.55">🍗</span>';
-        else hu += '<span style="opacity:.25">🍗</span>';
+        if (hunger >= (i + 1) * 2) hu += '<span class="mc-food"></span>';
+        else if (hunger === i * 2 + 1) hu += '<span class="mc-food half"></span>';
+        else hu += '<span class="mc-food empty"></span>';
       }
       hungerEl.innerHTML = hu;
       const lvl = Math.floor(xp / 12);
