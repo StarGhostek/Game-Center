@@ -768,6 +768,9 @@ html { scroll-behavior: smooth; }
 }
 
 /* ---- Panorama w tle menu: szeroki pas z dostawionego obrazka (obrót jak kamera) ---- */
+.legacy-pano {
+  position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none;
+}
 .legacy-pano-track {
   position: absolute; top: 0; left: 0; height: 100%; width: 200%;
   display: flex;
