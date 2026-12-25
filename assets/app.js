@@ -48,5 +48,8 @@
 
   backBtn.addEventListener("click", backToMenu);
 
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
   renderMenu();
 })();

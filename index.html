@@ -3,25 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game Center</title>
+  <meta name="description" content="Game Center — proste menu wyboru gier: Kółko i krzyżyk, Kamień-papier-nożyce, Memory i Wąż. Graj od razu w przeglądarce." />
+  <title>Game Center — proste gry online</title>
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
   <header class="topbar">
     <button id="backBtn" class="back-btn" hidden>&larr; Menu</button>
-    <h1 class="logo">🎮 Game Center</h1>
+    <p class="logo">🎮 Game Center</p>
+    <nav class="main-nav" aria-label="Nawigacja główna">
+      <a href="#gry">Gry</a>
+      <a href="#jak-grac">Jak grać</a>
+      <a href="#o-stronie">O stronie</a>
+    </nav>
   </header>
 
   <main id="menu" class="menu">
-    <p class="subtitle">Wybierz grę i zacznij zabawę</p>
-    <div id="gameGrid" class="game-grid"></div>
+    <section class="hero" aria-labelledby="heroTitle">
+      <p class="eyebrow">Proste gry w przeglądarce</p>
+      <h1 id="heroTitle" class="hero-title">Wybierz grę i graj od razu</h1>
+      <p class="hero-desc">
+        Mały, szybki fundament strony z menu wyboru gier. Kliknij kartę,
+        żeby zacząć — bez zakładania konta i bez instalacji.
+      </p>
+      <div class="badge-row" aria-label="Najważniejsze informacje">
+        <span class="badge">🎲 4 gry</span>
+        <span class="badge">📱 Telefon i komputer</span>
+        <span class="badge">⚡ Bez instalacji</span>
+      </div>
+    </section>
+
+    <section id="gry" class="section" aria-labelledby="gamesTitle">
+      <h2 id="gamesTitle" class="section-title">Wybierz grę</h2>
+      <p class="section-desc">Kliknij wybraną kartę, aby otworzyć grę.</p>
+      <div id="gameGrid" class="game-grid"></div>
+    </section>
+
+    <section id="jak-grac" class="section" aria-labelledby="howTitle">
+      <h2 id="howTitle" class="section-title">Jak grać?</h2>
+      <p class="section-desc">Krótka ściągawka do każdej gry.</p>
+      <div class="info-grid">
+        <article class="info-card">
+          <div class="icon">⭕</div>
+          <h3>Kółko i krzyżyk</h3>
+          <p>Dwaj gracze na zmianę stawiają znaki. Wygrywa ten, kto pierwszy zrobi trzy w rzędzie.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon">✌️</div>
+          <h3>Kamień, papier, nożyce</h3>
+          <p>Wybierz ruch przeciwko komputerowi. Kamień bije nożyce, nożyce papier, a papier kamień.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon">🃏</div>
+          <h3>Memory</h3>
+          <p>Odkrywaj karty po dwie i zapamiętuj, gdzie co leży. Celem jest odkrycie wszystkich par.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon">🐍</div>
+          <h3>Wąż</h3>
+          <p>Steruj strzałkami albo przesunięciem palca. Jedz czerwone klocki i nie uderzaj w ścianę ani w siebie.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="o-stronie" class="section" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle" class="section-title">O stronie</h2>
+      <p class="section-desc">Prosty fundament, na którym łatwo budować kolejne gry.</p>
+      <div class="info-grid">
+        <article class="info-card">
+          <div class="icon">🧱</div>
+          <h3>Prosta struktura</h3>
+          <p>Całość działa na czystym HTML, CSS i JavaScript — bez budowania projektu i bez zbędnych zależności.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon">➕</div>
+          <h3>Łatwe dodawanie gier</h3>
+          <p>Nowa gra to jeden plik w folderze <code>assets/games/</code> dopisany do listy w <code>index.html</code>.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon">🌐</div>
+          <h3>Publikacja na GitHub Pages</h3>
+          <p>Po scaleniu zmian do gałęzi <code>main</code> strona aktualizuje się sama pod adresem z GitHub Pages.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <section id="game" class="game" hidden>
     <div id="gameStage" class="game-stage"></div>
   </section>
 
-  <footer class="footer">Prosty centrum gier &middot; vanilla JS</footer>
+  <footer class="footer">
+    &copy; <span id="year">2026</span> Game Center ·
+    <a href="https://github.com/StarGhostek/Game-Center">Repozytorium na GitHubie</a> ·
+    proste gry w przeglądarce
+  </footer>
 
   <script src="assets/games/tictactoe.js"></script>
   <script src="assets/games/rps.js"></script>
