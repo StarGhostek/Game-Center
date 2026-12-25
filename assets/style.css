@@ -758,3 +758,37 @@ html { scroll-behavior: smooth; }
   .legacy-main-screen .legacy-btn:first-of-type { margin-top: 3vh; }
 }
 
+/* ---- Legacy title polish v2 (odniesienie: menu Xbox/PS4) ---- */
+.legacy-pano-cube { will-change: auto; }
+.legacy-pano-face { filter: saturate(1.15) contrast(1.07) brightness(1.03); }
+.legacy-logo-wrap { width: min(640px, 92%); }
+.legacy-main-screen .legacy-splash { right: -14%; bottom: 30%; text-align: left; }
+.legacy-main-screen .legacy-btn {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 12px; letter-spacing: .5px;
+  padding: 13px 14px;
+  background: linear-gradient(#a6a6a6, #8d8d8d);
+  border: 1px solid #151515;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.35), inset -1px -1px 0 rgba(0,0,0,.25);
+}
+.legacy-main-screen .legacy-btn:hover, .legacy-main-screen .legacy-btn:focus-visible {
+  background: linear-gradient(#bcc2f2, #9aa1e0);
+  color: #ffff9e;
+}
+.legacy-edition {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: clamp(10px, 1.6vw, 13px); letter-spacing: 1px;
+}
+.legacy-main-screen .legacy-select-hint {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 9px;
+}
+.legacy-menu-foot {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 8px; line-height: 1.7;
+}
+@media (max-width: 760px) {
+  .legacy-main-screen .legacy-splash { right: -4%; }
+  .legacy-main-screen .legacy-btn { font-size: 11px; }
+}
+
