@@ -258,6 +258,8 @@
       <h2 class="game-title">Minecraft: Legacy Edition</h2>
       <div class="legacy-screen">
         <canvas class="legacy-canvas" aria-label="Świat Minecraft Legacy"></canvas>
+        <div class="legacy-weather legacy-hidden"></div>
+        <div class="legacy-splashscreen"><img src="assets/minecraft/textures/gui/mojang_logo.png" alt="Mojang"></div>
 
         <div class="legacy-hud legacy-hidden">
           <div class="legacy-hud-text">WASD ruch · Spacja skok · E ekwipunek</div>
@@ -588,6 +590,7 @@
     let atlasCanvas = null, atlasRows = 1, tileIndex = new Map(), atlasReady = false, atlasLoaded = false;
     let posBuf = null, uvBuf = null, shadeBuf = null, idxBuf = null, idxCount = 0, indexType = null;
     let lineBuf = null;
+    let cloudProgram = null, cloudTex = null, cloudPosBuf = null, cloudUvBuf = null;
 
     function compile(kind, src) {
       const sh = gl.createShader(kind);
@@ -624,6 +627,22 @@
       gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.frontFace(gl.CCW);
       gl.disable(gl.BLEND);
       lineBuf = gl.createBuffer();
+      cloudProgram = makeProgram(
+        "attribute vec3 aPos; attribute vec2 aUv; uniform mat4 uMVP; varying vec2 vUv; varying float vDist; void main(){ vec4 p=uMVP*vec4(aPos,1.0); gl_Position=p; vUv=aUv; vDist=max(p.w,0.0); }",
+        "precision mediump float; uniform sampler2D uTex; varying vec2 vUv; varying float vDist; void main(){ vec4 c=texture2D(uTex,vUv); float fade=1.0-smoothstep(55.0,115.0,vDist); gl_FragColor=vec4(1.0,1.0,1.0,c.a*0.85*fade); }"
+      );
+      cloudPosBuf = gl.createBuffer(); cloudUvBuf = gl.createBuffer();
+      loadImage("assets/minecraft/textures/gui/clouds.png").then((img) => {
+        if (!img || !cloudProgram) return;
+        cloudTex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, cloudTex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      });
       return !!(texProgram && colorProgram);
     }
 
@@ -1459,6 +1478,43 @@
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
       if (idxCount > 0) gl.drawElements(gl.TRIANGLES, idxCount, indexType, 0);
       gl.disableVertexAttribArray(aPos); gl.disableVertexAttribArray(aUv); gl.disableVertexAttribArray(aShade);
+      // LCE cloud layer (Drive clouds.png) drifting above the world
+      if (cloudProgram && cloudTex) {
+        const tNow = performance.now() / 1000;
+        const cy = H + 8, half = 120, cx = eye[0], cz = eye[2];
+        const cp = new Float32Array([
+          cx - half, cy, cz - half,  cx + half, cy, cz - half,  cx + half, cy, cz + half,
+          cx - half, cy, cz - half,  cx + half, cy, cz + half,  cx - half, cy, cz + half,
+        ]);
+        const drift = tNow * 0.35;
+        const cuv = new Float32Array([
+          (cx - half + drift) / 16, (cz - half) / 16, (cx + half + drift) / 16, (cz - half) / 16, (cx + half + drift) / 16, (cz + half) / 16,
+          (cx - half + drift) / 16, (cz - half) / 16, (cx + half + drift) / 16, (cz + half) / 16, (cx - half + drift) / 16, (cz + half) / 16,
+        ]);
+        gl.useProgram(cloudProgram);
+        gl.uniformMatrix4fv(gl.getUniformLocation(cloudProgram, "uMVP"), false, mvp);
+        gl.uniform1i(gl.getUniformLocation(cloudProgram, "uTex"), 0);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, cloudTex);
+        const caPos = gl.getAttribLocation(cloudProgram, "aPos");
+        const caUv2 = gl.getAttribLocation(cloudProgram, "aUv");
+        gl.enableVertexAttribArray(caPos); gl.enableVertexAttribArray(caUv2);
+        gl.bindBuffer(gl.ARRAY_BUFFER, cloudPosBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, cp, gl.DYNAMIC_DRAW);
+        gl.vertexAttribPointer(caPos, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, cloudUvBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, cuv, gl.DYNAMIC_DRAW);
+        gl.vertexAttribPointer(caUv2, 2, gl.FLOAT, false, 0, 0);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        gl.disable(gl.CULL_FACE);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.depthMask(true);
+        gl.enable(gl.CULL_FACE);
+        gl.disable(gl.BLEND);
+        gl.disableVertexAttribArray(caPos); gl.disableVertexAttribArray(caUv2);
+      }
 
       // target highlight
       if (currentTarget && (state === "playing" || state === "inventory")) {
@@ -1770,9 +1826,41 @@
     raf = requestAnimationFrame(frame);
     showOverlay("menu");
 
+    /* Mojang boot splash + weather (Drive rain/snow sprites) */
+    const lceSplashEl = panel.querySelector(".legacy-splashscreen");
+    const lceWeatherEl = panel.querySelector(".legacy-weather");
+    let lceSplashTO = null, lceSplashTO2 = null, lceWeatherTO = null, lceSplashDone = false;
+    function hideLceSplash() {
+      if (lceSplashDone || !lceSplashEl) return; lceSplashDone = true;
+      lceSplashEl.classList.add("hide");
+      lceSplashTO2 = setTimeout(() => lceSplashEl.remove(), 650);
+    }
+    if (lceSplashEl) {
+      lceSplashTO = setTimeout(hideLceSplash, 1600);
+      lceSplashEl.addEventListener("click", hideLceSplash);
+    }
+    function scheduleLceWeather(delayMs) {
+      lceWeatherTO = setTimeout(() => {
+        if (state === "playing" && lceWeatherEl) {
+          const snow = Math.random() < 0.4;
+          lceWeatherEl.className = "legacy-weather " + (snow ? "snow" : "rain");
+          lceWeatherTO = setTimeout(() => {
+            lceWeatherEl.classList.add("legacy-hidden");
+            scheduleLceWeather(45000 + Math.random() * 60000);
+          }, 25000 + Math.random() * 20000);
+        } else {
+          scheduleLceWeather(15000);
+        }
+      }, delayMs);
+    }
+    scheduleLceWeather(20000 + Math.random() * 30000);
+
     panel._cleanup = () => {
       cancelAnimationFrame(raf);
       clearInterval(splashTimer);
+      if (lceSplashTO) clearTimeout(lceSplashTO);
+      if (lceSplashTO2) clearTimeout(lceSplashTO2);
+      if (lceWeatherTO) clearTimeout(lceWeatherTO);
       if (itemNameTimer) clearTimeout(itemNameTimer);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("keyup", onKeyUp);

@@ -451,7 +451,7 @@ html { scroll-behavior: smooth; }
 }
 .legacy-panel-box {
   width: min(560px, 94%);
-  background: rgba(20, 20, 20, .72);
+  background: linear-gradient(rgba(12,12,12,.88),rgba(12,12,12,.88)), url("minecraft/textures/gui/dirt_tile.png") repeat; background-size: auto, 48px 48px;
   border: 2px solid #000;
   box-shadow: inset 0 0 0 2px rgba(255,255,255,.15);
   padding: 16px;
@@ -653,7 +653,7 @@ html { scroll-behavior: smooth; }
 .legacy-loading {
   position: absolute; inset: 0; z-index: 8;
   display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;
-  background: rgba(90, 60, 35, .92); color: #fff; text-shadow: 2px 2px 0 #000; font-weight: 700;
+  background: linear-gradient(rgba(45,28,14,.82),rgba(45,28,14,.82)), url("minecraft/textures/gui/dirt_tile.png") repeat; background-size: auto, 48px 48px; color: #fff; text-shadow: 2px 2px 0 #000; font-weight: 700;
 }
 
 /* Touch controls */
@@ -792,3 +792,12 @@ html { scroll-behavior: smooth; }
 .mc-heart.empty{background-image:url("minecraft/textures/gui/hearts_empty.png")}
 .mc-food{display:inline-block;width:18px;height:18px;background-image:url("minecraft/textures/gui/hunger.png");background-size:contain;background-repeat:no-repeat;background-position:center;image-rendering:pixelated;vertical-align:top}
 .mc-food.half{opacity:.55}.mc-food.empty{opacity:.22}
+.legacy-splashscreen{position:absolute;inset:0;z-index:20;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .55s ease}
+.legacy-splashscreen img{width:min(300px,62%);image-rendering:pixelated}
+.legacy-splashscreen.hide{opacity:0;pointer-events:none}
+.legacy-weather{position:absolute;inset:0;z-index:2;pointer-events:none}
+.legacy-weather.rain{background-image:url("minecraft/textures/gui/rain.png");background-repeat:repeat;background-size:128px 512px;animation:mcRainFall .32s linear infinite;opacity:.85}
+.legacy-weather.snow{background-image:url("minecraft/textures/gui/snow.png");background-repeat:repeat;background-size:128px 512px;animation:mcSnowFall 2.4s linear infinite}
+@keyframes mcRainFall{from{background-position:0 0}to{background-position:-18px 512px}}
+@keyframes mcSnowFall{from{background-position:0 0}to{background-position:26px 512px}}
+@media (prefers-reduced-motion:reduce){.legacy-weather.rain,.legacy-weather.snow{animation:none}}
