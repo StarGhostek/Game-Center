@@ -1,25 +1,7 @@
-# 🎮 Game Center
+# PAJEK GAMER – FAN UNIVERSE 🐾
 
-Proste menu wyboru gier z czterema grywalnymi grami.
+Fanowska strona poświęcona polskiemu YouTuberowi **Pajek Gamer** ([@pajekgamer](https://www.youtube.com/@pajekgamer)).
 
-## ▶️ Zagraj tutaj
+Zawiera: filmy z kanału (osadzony odtwarzacz YouTube), Pajkową Encyklopedię powiedzonek (Sucie, 34, Zasada, Słodki Lis), poradniki „Jak nagrywać jak Pajek?”, demonstracyjny sklep merch, galerię, sekcję społeczności (głosowania, propozycje, fanarty) oraz quiz.
 
-👉 **https://starghostek.github.io/Game-Center/**
-
-## Gry
-
-- ⭕ **Kółko i krzyżyk** — dla dwóch graczy
-- ✌️ **Kamień, papier, nożyce** — gra z komputerem
-- 🃏 **Memory** — znajdź pary
-- 🐍 **Wąż** — strzałki / swipe
-- ⛏️ **Minecraft: Legacy Edition** — konsolowe menu, ekwipunek/craftowanie i budowanie w pierwszej osobie
-
-## Uruchomienie lokalnie
-
-Otwórz plik `index.html` w przeglądarce albo uruchom prosty serwer:
-
-```bash
-python3 -m http.server 8000
-```
-
-Potem wejdź na http://localhost:8000
+Strona nieoficjalna, fanowska. Czysty HTML/CSS/JS, publikowana przez GitHub Pages.
