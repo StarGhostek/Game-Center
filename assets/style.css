@@ -247,3 +247,16 @@ form .ctl{display:block;width:100%;margin-top:6px}
   .hero-paws{animation:none}
   .paw-fall{display:none}
 }
+/* ── Współpraca ── */
+.collab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.collab-card{display:flex;flex-direction:column}
+.collab-head{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.collab-ava{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:34px;flex:none;border:2px solid rgba(255,255,255,.25)}
+.collab-card h3{margin:0;font-size:22px}
+.collab-role{color:var(--orange2);font-weight:900;font-size:12.5px;text-transform:uppercase;letter-spacing:.5px}
+.collab-desc{color:var(--muted);line-height:1.6;margin:0;font-weight:700;font-size:14.5px}
+.collab-films-title{font-size:15px;margin:16px 0 8px}
+.collab-films{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.collab-film{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:7px 10px;color:var(--text);text-align:left;font:inherit;font-weight:800;font-size:13.5px;transition:.18s;width:100%;line-height:1.35}
+.collab-film:hover{border-color:var(--orange);transform:translateX(4px)}
+.collab-film img{width:72px;height:42px;object-fit:cover;border-radius:8px;flex:none}

@@ -50,8 +50,8 @@
   }
 
   /* ── Router sekcji ── */
-  const PAGES = { home: "page-home", poradniki: "page-poradniki", merch: "page-merch", encyklopedia: "page-encyklopedia", filmy: "page-filmy", galeria: "page-galeria", spolecznosc: "page-spolecznosc", quiz: "page-quiz" };
-  const HASH2PAGE = { strona: "home", poradniki: "poradniki", merch: "merch", encyklopedia: "encyklopedia", filmy: "filmy", galeria: "galeria", spolecznosc: "spolecznosc", quiz: "quiz" };
+  const PAGES = { home: "page-home", poradniki: "page-poradniki", merch: "page-merch", encyklopedia: "page-encyklopedia", filmy: "page-filmy", wspolpraca: "page-wspolpraca", galeria: "page-galeria", spolecznosc: "page-spolecznosc", quiz: "page-quiz" };
+  const HASH2PAGE = { strona: "home", poradniki: "poradniki", merch: "merch", encyklopedia: "encyklopedia", filmy: "filmy", wspolpraca: "wspolpraca", galeria: "galeria", spolecznosc: "spolecznosc", quiz: "quiz" };
   let currentPage = "home";
   function navigate(page) {
     if (!PAGES[page]) page = "home";
@@ -123,7 +123,7 @@
     `<a class="phrase-chip" href="#encyklopedia" data-nav="encyklopedia">${e.emoji} ${e.name}</a>`).join("");
   const TILES = [
     ["poradniki", "🎓", "Poradniki"], ["merch", "🛍️", "Merch"], ["encyklopedia", "📚", "Encyklopedia"],
-    ["filmy", "🎬", "Filmy"], ["galeria", "🖼️", "Galeria"], ["spolecznosc", "👥", "Społeczność"], ["quiz", "🧠", "Quiz"],
+    ["filmy", "🎬", "Filmy"], ["wspolpraca", "🤝", "Współpraca"], ["galeria", "🖼️", "Galeria"], ["spolecznosc", "👥", "Społeczność"], ["quiz", "🧠", "Quiz"],
   ];
   $("#homeTiles").innerHTML = TILES.map(([p, emoji, label]) =>
     `<a class="tile" href="#${p === "spolecznosc" ? "spolecznosc" : p}" data-nav="${p}"><span class="tile-emoji">${emoji}</span><b>${label}</b></a>`).join("");
@@ -434,6 +434,22 @@
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
   });
+
+  /* ── Współpraca ── */
+  (function renderCollabs() {
+    const el = $("#collabGrid");
+    if (!el || !D.COLLABS) return;
+    el.innerHTML = D.COLLABS.map((c) => {
+      const films = c.videos.map((id) => D.VIDEOS.find((v) => v.id === id)).filter(Boolean);
+      return `<article class="card collab-card">
+        <div class="collab-head"><span class="collab-ava" style="background:${c.art}">${c.emoji}</span>
+          <div><h3>${c.name}</h3><span class="collab-role">${c.role}</span></div></div>
+        <p class="collab-desc">${c.desc}</p>
+        <h4 class="collab-films-title">🎬 Filmy z nim</h4>
+        <div class="collab-films">${films.map((v) => `<button type="button" class="collab-film" data-video="${v.id}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><span>${v.t}</span></button>`).join("")}</div>
+      </article>`;
+    }).join("");
+  })();
 
   /* ── Quiz ── */
   let quizIdx = 0, quizScore = 0, quizLock = false;
