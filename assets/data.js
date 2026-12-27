@@ -166,6 +166,20 @@ window.PAJEK = (function () {
       tip: "Z warsztatu Pajka: napisy „cz.2”, „cz.3” na miniaturkach i ujęciach porządkują serię — widz od razu wie, w którym miejscu jest.",
     },
     {
+      id: "montaz-pajek", emoji: "🎤", title: "Montowanie po pajkowemu",
+      teaser: "Mikrofon jak z mikrofali, głośność przyciśnięta na ful i zero montażu. Prosto z OBS-a na YouTube!",
+      body: [
+        "Legendarny montaż Pajka trwa dokładnie zero minut. Żadnych cięć, żadnego renderowania, żadnego sprawdzania pliku — nagrywasz w OBS-ie i od razu wrzucasz na kanał. Oto święte zasady tego gatunku:",
+        "Zasada 1 — Mikrofon jak z mikrofali. Idealny mikrofon brzmi, jakbyś mówił przez pudełko po pizzy stojące trzy pokoje dalej. Słuchawki z mikrofonem z promocji? Poziom premium. Mówienie w stronę monitora? Też działa. Im bardziej głos przypomina konsolę do gier z 2007 roku, tym bardziej pajkowo.",
+        "Zasada 2 — Głośność przyciszyć na ful. Suwak mikrofonu ustawiamy maksymalnie w lewo, tak żeby ledwo było słychać. Widz sam sobie podkręci — to się nazywa interakcja! Bonus: filmy można oglądać o trzeciej w nocy, nie budząc całego domu.",
+        "Zasada 3 — Zero montażu. Klikasz nagrywanie w OBS-ie, nagrywasz cały odcinek jednym ciągiem i od razu wrzucasz na YouTube. Sprawdzanie filmu przed publikacją to luksus. Pojawi się błąd w pierwszych sekundach? To nie błąd — to już część fabuły.",
+        "Zasada 4 — Pierwsze minuty są święte. Dwie minuty ustawiania gry, chodzenia po menu i szukania przycisku „graj” to nie nuda, tylko atmosfera. Prawdziwi widzowie wiedzą, że akcja zaczyna się od piątej minuty.",
+        "Zasada 5 — Miniaturka w cztery minuty. Wystarczająco szybko, żeby wyglądała dobrze, i wystarczająco wolno, żeby nie przesadzić. Ręcznie napisane „cz.2” na śniegu? Klasyka gatunku.",
+        "Uwaga: powyższe zasady to żartobliwy opis surowego stylu produkcji — jeśli chcesz montować filmy normalnie i profesjonalnie, zajrzyj do poradnika „Jak montować filmy?” w tym dziale. Ale jeśli marzysz o klimacie prosto z OBS-a… wiesz, co robić. 🎚️",
+      ],
+      tip: "Jeśli widzowie piszą „nie słychać nic”, nie przejmuj się — poziom mistrzowski to „ledwo słychać”. Wtedy wszyscy czują, że to prawdziwy Pajek.",
+    },
+    {
       id: "miniaturki", emoji: "🖼️", title: "Jak tworzyć atrakcyjne miniaturki?",
       teaser: "Duży napis, wyrazista postać, zero chaosu.",
       body: [
@@ -237,5 +251,30 @@ window.PAJEK = (function () {
     { q: "Jaka jest magiczna liczba społeczności Pajka?", opts: ["7", "100", "34", "69"], a: 2 },
   ];
 
-  return { VIDEOS, CATS, FEATURED, ENCYCLOPEDIA, PHRASES, GUIDES, MERCH, QUIZ };
+  /* Współpracownicy Pajka — info od społeczności/fanów */
+  const COLLABS = [
+    {
+      id: "tepek77", name: "Tepek77", emoji: "🎮",
+      art: "linear-gradient(135deg,#ff8c1a,#ff5e8a)",
+      role: "Road to Gramby's • Jailbreak",
+      desc: "Stały kompan pajkowych wypraw. Razem z Pajkiem wyruszają do domku Gramby's (i wracają z niej cało… prawie) oraz grają razem w Jailbreaka. Gdy trzeba, trzyma latarkę i krzyczy razem z nim.",
+      videos: ["rDAOw9usYWM", "K5hvhbHtfYw", "iBW__ppTz1U"],
+    },
+    {
+      id: "creeper6725", name: "Creeper6725", emoji: "💚",
+      art: "linear-gradient(135deg,#2ee6a8,#0f9d63)",
+      role: "Cult of the Cryptids",
+      desc: "Wystąpił w ekipie nagrywającej łowy na krypty w Robloxie. Czwarte zakończenie z Siren Headem zapamięta każdy widz… a on pewnie najbardziej.",
+      videos: ["B3T1rWPuY8M"],
+    },
+    {
+      id: "ocibuh", name: "ocibuh", emoji: "🚗",
+      art: "linear-gradient(135deg,#59c2ff,#7b2ff7)",
+      role: "Ekipa GTA Online",
+      desc: "Kolega Pajka z sesji w GTA Online — wspólne jazdy po mieście, parkour i napady. Gdy Pajek woła ekipę na miasto, ocibuh jest pierwszy na serwerze.",
+      videos: ["f5wfsm6mlXc"],
+    },
+  ];
+
+  return { VIDEOS, CATS, FEATURED, ENCYCLOPEDIA, PHRASES, GUIDES, MERCH, QUIZ, COLLABS };
 })();
