@@ -264,3 +264,5 @@ form .ctl{display:block;width:100%;margin-top:6px}
 .merch-art img{width:100%;height:100%;object-fit:cover;display:block}
 .product-big-art{overflow:hidden}
 .product-big-art img{width:100%;height:100%;object-fit:cover;display:block}
+.exit-hub{color:var(--muted);text-decoration:none;font-size:18px;line-height:1;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.05);transition:.2s;flex:none}
+.exit-hub:hover{color:#fff;border-color:var(--orange)}
