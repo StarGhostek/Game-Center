@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAJEK GAMER – FAN UNIVERSE 🐾</title>
+  <meta name="description" content="Fanowskie uniwersum Pajka Gamera: filmy, encyklopedia powiedzonek (Sucie, 34, Zasada, Słodki Lis), poradniki, merch demo, galeria, społeczność i quiz.">
+  <meta name="theme-color" content="#120e1f">
+  <link rel="icon" href="assets/pajek_avatar.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=5">
+</head>
+<body>
+  <div class="paws-bg" aria-hidden="true">🐾 🐾 🐾 🐾 🐾 🐾</div>
+
+  <header class="topbar">
+    <a class="brand" href="#strona" data-nav="home" aria-label="Pajek Gamer – strona główna">
+      <img src="assets/pajek_avatar.jpg" alt="Łapka Pajka Gamera">
+      <span>PAJEK<em>GAMER</em></span>
+    </a>
+    <a class="exit-hub" href="index.html" title="Wróć na stronę główną (bramkę)" aria-label="Wyjście do strony głównej">⌂</a>
+    <button class="burger" id="burgerBtn" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+    <nav class="mainnav" id="mainNav" aria-label="Nawigacja główna">
+      <a href="#strona" data-nav="home">Strona główna</a>
+      <a href="#poradniki" data-nav="poradniki">Poradniki</a>
+      <a href="#merch" data-nav="merch">Merch</a>
+      <a href="#encyklopedia" data-nav="encyklopedia">Encyklopedia</a>
+      <a href="#filmy" data-nav="filmy">Filmy</a>
+      <a href="#wspolpraca" data-nav="wspolpraca">Współpraca</a>
+      <a href="#galeria" data-nav="galeria">Galeria</a>
+      <a href="#spolecznosc" data-nav="spolecznosc">Społeczność</a>
+      <a href="#quiz" data-nav="quiz">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ══════════ STRONA GŁÓWNA ══════════ -->
+    <section class="page" id="page-home">
+      <div class="hero">
+        <img class="hero-avatar" id="heroAvatar" src="assets/pajek_avatar.jpg" alt="Awatar kanału Pajek Gamer – łapka" title="Kliknij łapkę…">
+        <h1 class="hero-title">PAJEK <span>GAMER</span></h1>
+        <p class="hero-sub">🐾 Fanowskie centrum Pajka Gamera 🐾<br>Filmy, powiedzonka, społeczność i cała masa pajkowej zabawy w jednym miejscu!</p>
+        <div class="hero-btns">
+          <a class="btn btn-yt" href="https://www.youtube.com/@pajekgamer" target="_blank" rel="noopener">▶ Kanał YouTube Pajka</a>
+          <a class="btn btn-ghost" href="#filmy" data-nav="filmy">🎬 Zobacz filmy</a>
+        </div>
+        <div class="hero-paws" aria-hidden="true">🐾 🐾 🐾 🐾 🐾</div>
+      </div>
+
+      <div class="stats-strip" aria-label="Statystyki strony">
+        <div class="stat"><b id="statFilms">25</b><span>filmów w bibliotece</span></div>
+        <div class="stat"><b>4</b><span>kategorie gier</span></div>
+        <div class="stat"><b>8</b><span>haseł w encyklopedii</span></div>
+        <div class="stat"><b>34</b><span>magiczna liczba 🐾</span></div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card quote-card">
+          <h3>📅 Cytat dnia</h3>
+          <p class="big-quote" id="quoteOfDay">Ładowanie…</p>
+          <div class="row-btns">
+            <button class="btn btn-small" id="genBtn" type="button">🎲 Losowe powiedzonko</button>
+            <button class="btn btn-small btn-ghost" id="quoteCopyBtn" type="button">📋 Kopiuj</button>
+          </div>
+          <p class="gen-output" id="genOutput" aria-live="polite"></p>
+        </article>
+
+        <article class="card sucies-card">
+          <h3>🐾 Licznik SUCIE</h3>
+          <p class="sucies-count"><span id="sucieCount">0</span></p>
+          <button class="btn btn-sucie" id="sucieBtn" type="button">SUCIE!</button>
+          <p class="sucies-msg" id="sucieMsg"></p>
+        </article>
+      </div>
+
+      <h2 class="section-title">🎬 Najnowsze filmy</h2>
+      <div class="films-grid" id="homeLatest"></div>
+      <p class="center"><a class="btn btn-ghost" href="#filmy" data-nav="filmy">Wszystkie filmy Pajka →</a></p>
+
+      <h2 class="section-title">🗣️ Najpopularniejsze powiedzonka</h2>
+      <div class="chips-row" id="homePhrases"></div>
+
+      <div class="grid-2">
+        <article class="card num34-card">
+          <h3>3️⃣4️⃣ Magiczna liczba 34</h3>
+          <p class="num34-big">34</p>
+          <ul class="fun-list">
+            <li>34 to liczba Fibonacciego (…13, 21, 34, 55…)</li>
+            <li>Kubek Łapka w naszym sklepie demo kosztuje dokładnie 34 zł</li>
+            <li>Kliknij <b>34 razy</b> przycisk SUCIE i zobacz, co się stanie…</li>
+          </ul>
+          <a class="btn btn-small" href="#encyklopedia" data-nav="encyklopedia">Zobacz w encyklopedii</a>
+        </article>
+
+        <article class="card">
+          <h3>👋 Kim jest Pajek Gamer?</h3>
+          <p>Pajek Gamer to polski YouTuber nagrywający luźne, pełne humoru gameplaye. Na kanale znajdziesz wyprawy po Robloxie (Expedition Antarctica, Road to Gramby's z Tepkiem77), szalone akcje w GTA Online (Kładomotorowcy, napady), challenge'e w Minecrafcie, a nawet budowę stacji kosmicznej w SFS i drukowanie karambita na drukarce 3D.</p>
+          <p>Ta strona to <b>fanowskie</b> uniwersum — miejsce zrobione przez fanów dla fanów. Nic tu nie jest oficjalne, wszystko jest robione z sympatii do kanału. 🐾</p>
+        </article>
+      </div>
+
+      <h2 class="section-title">🧭 Gdzie dalej?</h2>
+      <div class="tiles-grid" id="homeTiles"></div>
+    </section>
+
+    <!-- ══════════ PORADNIKI ══════════ -->
+    <section class="page" id="page-poradniki" hidden>
+      <h2 class="page-title">🎓 Jak nagrywać jak Pajek?</h2>
+      <p class="page-intro">Praktyczne poradniki dla początkujących YouTuberów, inspirowane publicznym stylem Pajka Gamera. To analizy fanowskie — nie są to osobiste rady Pajka.</p>
+      <div id="guidesList">
+        <div class="guides-grid" id="guidesGrid"></div>
+      </div>
+      <article id="guideArticle" class="article-card" hidden>
+        <button class="btn btn-small btn-ghost" id="guideBack" type="button">← Wróć do poradników</button>
+        <div id="guideContent"></div>
+      </article>
+    </section>
+
+    <!-- ══════════ MERCH ══════════ -->
+    <section class="page" id="page-merch" hidden>
+      <h2 class="page-title">🛍️ Merch Pajka</h2>
+      <p class="page-intro"><span class="demo-badge">SKLEP DEMONSTRACYJNY</span> Wizualizacje gadżetów inspirowanych kanałem. Produkty <b>nie są</b> oficjalnym merchem Pajka Gamera i nie prowadzimy prawdziwej sprzedaży — to fanowska zabawa.</p>
+      <div class="merch-grid" id="merchGrid"></div>
+    </section>
+
+    <!-- ══════════ ENCYKLOPEDIA ══════════ -->
+    <section class="page" id="page-encyklopedia" hidden>
+      <h2 class="page-title">📚 Pajkowa Encyklopedia</h2>
+      <p class="page-intro">Słownik powiedzonek, memów i pojęć Pajkowej społeczności. Gdy pochodzenia nie da się potwierdzić, oznaczamy je uczciwie jako ciekawostki fanów.</p>
+      <div class="controls-bar">
+        <input type="search" id="encSearch" class="ctl" placeholder="🔍 Szukaj hasła… (np. sucies)" aria-label="Szukaj w encyklopedii">
+        <select id="encCat" class="ctl" aria-label="Filtr kategorii">
+          <option value="">Wszystkie kategorie</option>
+        </select>
+        <select id="encSort" class="ctl" aria-label="Sortowanie">
+          <option value="az">Sortuj: od A do Z</option>
+          <option value="za">Sortuj: od Z do A</option>
+          <option value="def">Sortuj: domyślnie</option>
+        </select>
+      </div>
+      <div class="enc-grid" id="encGrid"></div>
+      <p class="empty-note" id="encEmpty" hidden>🐾 Nie znaleziono hasła. Spróbuj „sucie” albo „34”!</p>
+    </section>
+
+    <!-- ══════════ FILMY ══════════ -->
+    <section class="page" id="page-filmy" hidden>
+      <h2 class="page-title">🎬 Filmy Pajka</h2>
+      <p class="page-intro">Biblioteka filmów z kanału <a href="https://www.youtube.com/@pajekgamer" target="_blank" rel="noopener">@pajekgamer</a>. Kliknij miniaturkę, żeby obejrzeć film tutaj. Filmy odtwarzane są z YouTube — nie kopiujemy ich na własny serwer.</p>
+      <h3 class="section-title left">⭐ Polecane filmy</h3>
+      <div class="films-grid" id="featuredRow"></div>
+      <h3 class="section-title left">📼 Wszystkie filmy</h3>
+      <div class="controls-bar">
+        <input type="search" id="filmSearch" class="ctl" placeholder="🔍 Szukaj filmu…" aria-label="Szukaj filmu">
+        <div class="filter-chips" id="filmCats" role="group" aria-label="Filtr kategorii filmów"></div>
+      </div>
+      <div class="films-grid" id="filmsGrid"></div>
+      <p class="empty-note" id="filmEmpty" hidden>🎬 Brak filmów o takim tytule.</p>
+    </section>
+
+    <!-- ══════════ WSPÓŁPRACA ══════════ -->
+    <section class="page" id="page-wspolpraca" hidden>
+      <h2 class="page-title">🤝 Współpracownicy Pajka</h2>
+      <p class="page-intro">Ekipa, z którą Pajek nagrywa: wspólne wyprawy, ucieczki przed policją i polowania na krypty. Kliknij film, żeby zobaczyć ich akcję!</p>
+      <div class="collab-grid" id="collabGrid"></div>
+    </section>
+
+    <!-- ══════════ GALERIA ══════════ -->
+    <section class="page" id="page-galeria" hidden>
+      <h2 class="page-title">🖼️ Galeria Pajka</h2>
+      <p class="page-intro">Miniaturki filmów, awatar kanału i pajkowe grafiki. Kliknij obrazek, żeby powiększyć.</p>
+      <div class="controls-bar">
+        <div class="filter-chips" id="galCats" role="group" aria-label="Filtr galerii"></div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- ══════════ SPOŁECZNOŚĆ ══════════ -->
+    <section class="page" id="page-spolecznosc" hidden>
+      <h2 class="page-title">👥 Społeczność Pajka</h2>
+      <p class="page-intro">Głosuj, proponuj własne hasła do encyklopedii i pokazuj fanarty. Dane zapisują się tylko w tej przeglądarce (demo bez bazy danych).</p>
+
+      <div class="grid-2">
+        <article class="card poll-card">
+          <h3>🗳️ Najlepsze powiedzonko</h3>
+          <div id="pollPhrases"></div>
+        </article>
+        <article class="card poll-card">
+          <h3>🏆 Ulubiona seria Pajka</h3>
+          <div id="pollSeries"></div>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>💡 Zaproponuj hasło do encyklopedii</h3>
+          <form id="proposeForm">
+            <label>Twój nick<input class="ctl" id="propNick" maxlength="30" placeholder="np. ŁapkaFan" required></label>
+            <label>Propozycja hasła<input class="ctl" id="propText" maxlength="80" placeholder="np. nowa pajkowa fraza" required></label>
+            <button class="btn" type="submit">Dodaj propozycję</button>
+          </form>
+          <ul class="proposals-list" id="proposalsList"></ul>
+        </article>
+
+        <article class="card">
+          <h3>🎨 Fanarty społeczności</h3>
+          <p>Wgraj swój fanart (zostanie tylko w tej przeglądarce):</p>
+          <input type="file" id="fanartInput" accept="image/*" class="ctl-file">
+          <div class="fanart-grid" id="fanartGrid"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <h3>📜 Zasady społeczności</h3>
+        <ul class="fun-list">
+          <li>Bądź miły — łapka nie gryzie 🐾</li>
+          <li>Bez spamu i wulgarnie nie piszemy (SUCIE to wyjątek 😉)</li>
+          <li>Fanarty tylko własne lub za zgodą autora</li>
+          <li>Szanuj Pajka i innych fanów — jesteśmy jedną ekipą</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ══════════ QUIZ ══════════ -->
+    <section class="page" id="page-quiz" hidden>
+      <h2 class="page-title">🧠 Quiz Pajka</h2>
+      <p class="page-intro">Sprawdź, czy jesteś prawdziwym fanem Pajka Gamera. 8 pytań z filmów i społeczności. Twój rekord zapisze się w przeglądarce.</p>
+      <div class="card quiz-card">
+        <div id="quizBest" class="quiz-best"></div>
+        <div id="quizBox">
+          <button class="btn btn-big" id="quizStart" type="button">▶ Start quizu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-paws" aria-hidden="true">🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾</div>
+    <p><b>PAJEK GAMER – FAN UNIVERSE</b> · strona fanowska, nieoficjalna. Filmy należą do kanału <a href="https://www.youtube.com/@pajekgamer" target="_blank" rel="noopener">@pajekgamer</a> na YouTube.</p>
+    <p class="footer-small">Zrobione z łapką dla fanów 🐾 · SUCIE! · 34 · Zasada · Słodki Lis 🦊</p>
+  </footer>
+
+  <!-- Modal filmu -->
+  <div class="modal" id="videoModal" hidden role="dialog" aria-modal="true" aria-label="Odtwarzacz filmu">
+    <div class="modal-backdrop" data-close-video></div>
+    <div class="modal-box video-box">
+      <button class="modal-x" data-close-video aria-label="Zamknij film">✕</button>
+      <h3 id="videoTitle"></h3>
+      <div class="video-embed"><iframe id="videoFrame" title="Film Pajka Gamera" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <a class="btn btn-small btn-yt" id="videoExternal" href="#" target="_blank" rel="noopener">Otwórz na YouTube ↗</a>
+    </div>
+  </div>
+
+  <!-- Modal produktu -->
+  <div class="modal" id="productModal" hidden role="dialog" aria-modal="true" aria-label="Produkt">
+    <div class="modal-backdrop" data-close-product></div>
+    <div class="modal-box">
+      <button class="modal-x" data-close-product aria-label="Zamknij">✕</button>
+      <div id="productContent"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox galerii -->
+  <div class="modal" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Podgląd grafiki">
+    <div class="modal-backdrop" data-close-light></div>
+    <div class="modal-box lightbox-box">
+      <button class="modal-x" data-close-light aria-label="Zamknij podgląd">✕</button>
+      <img id="lightImg" alt="">
+      <h3 id="lightTitle"></h3>
+      <a class="btn btn-small btn-yt" id="lightLink" href="#" target="_blank" rel="noopener">Zobacz film ↗</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden role="status"></div>
+
+  <script src="assets/data.js?v=5"></script>
+  <script src="assets/app.js?v=5"></script>
+</body>
+</html>
