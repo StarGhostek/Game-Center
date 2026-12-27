@@ -801,3 +801,88 @@ html { scroll-behavior: smooth; }
 @keyframes mcRainFall{from{background-position:0 0}to{background-position:-18px 512px}}
 @keyframes mcSnowFall{from{background-position:0 0}to{background-position:26px 512px}}
 @media (prefers-reduced-motion:reduce){.legacy-weather.rain,.legacy-weather.snow{animation:none}}
+
+/* ---- SMB3 Fan Remake ---- */
+.game-stage:has(> .smb3-panel) { max-width: 1020px; }
+.smb3-panel { gap: 10px; }
+.smb3-banner {
+  width: 100%;
+  height: clamp(44px, 8vw, 72px);
+  object-fit: cover;
+  object-position: center 68%;
+  border: 2px solid #000;
+  border-radius: 6px;
+  image-rendering: pixelated;
+  background: #5c94fc;
+}
+.smb3-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  background: #5c94fc;
+  border: 3px solid #000;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.smb3-screen:fullscreen {
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0;
+}
+.smb3-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  touch-action: none;
+  outline: none;
+  background: #5c94fc;
+}
+.smb3-screen:fullscreen .smb3-canvas {
+  width: min(100vw, 200vh);
+  height: auto;
+  aspect-ratio: 2 / 1;
+}
+.smb3-touch {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: none;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 10px;
+  pointer-events: none;
+  z-index: 3;
+}
+.smb3-cluster { display: flex; gap: 8px; align-items: flex-end; pointer-events: none; }
+.smb3-cluster > * { pointer-events: auto; }
+.smb3-tbtn {
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.85);
+  background: rgba(10,10,30,.42);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  font-family: inherit;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.smb3-tbtn.on, .smb3-tbtn:active { background: rgba(255,255,255,.45); }
+.smb3-tbtn-a { width: 64px; height: 64px; font-family: "Press Start 2P", monospace; font-size: 16px; background: rgba(180,30,20,.5); }
+.smb3-tbtn-b { font-family: "Press Start 2P", monospace; font-size: 14px; background: rgba(230,160,30,.5); }
+@media (pointer: coarse) { .smb3-touch { display: flex; } }
+.smb3-helpbar { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; text-align: center; }
+.smb3-helpbar b { color: var(--text); }
+.smb3-source { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; max-width: 760px; }
+.smb3-source code { color: var(--accent-soft); }
+@media (max-width: 640px) {
+  .smb3-tbtn { width: 48px; height: 48px; }
+  .smb3-tbtn-a { width: 58px; height: 58px; }
+}
