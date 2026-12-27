@@ -269,7 +269,7 @@
   /* ── Merch ── */
   $("#merchGrid").innerHTML = D.MERCH.map((m) => `
     <article class="merch-card">
-      <div class="merch-art" style="background:${m.art}"><span>${m.emoji}</span>
+      <div class="merch-art" style="background:${m.art}">${m.img ? `<img src="${m.img}" alt="${m.name}">` : `<span>${m.emoji}</span>`}
         ${m.tag ? `<span class="merch-tag">${m.tag}</span>` : ""}</div>
       <div class="merch-body">
         <h3>${m.name}</h3><p>${m.desc}</p>
@@ -284,7 +284,7 @@
     const b = e.target.closest("[data-product]"); if (!b) return;
     const m = D.MERCH.find((x) => x.id === b.dataset.product); if (!m) return;
     $("#productContent").innerHTML = `
-      <div class="product-big-art" style="background:${m.art}"><span>${m.emoji}</span></div>
+      <div class="product-big-art" style="background:${m.art}">${m.img ? `<img src="${m.img}" alt="${m.name}">` : `<span>${m.emoji}</span>`}</div>
       <h3 style="margin-right:0">${m.name}</h3>
       <p><span class="merch-price">${m.price}</span></p>
       <p class="product-desc">${m.desc}</p>
@@ -442,6 +442,7 @@
     el.innerHTML = D.COLLABS.map((c) => {
       const films = c.videos.map((id) => D.VIDEOS.find((v) => v.id === id)).filter(Boolean);
       return `<article class="card collab-card">
+        ${c.img ? `<img class="collab-banner" src="${c.img}" alt="Zdjęcie: ${c.name}">` : ""}
         <div class="collab-head"><span class="collab-ava" style="background:${c.art}">${c.emoji}</span>
           <div><h3>${c.name}</h3><span class="collab-role">${c.role}</span></div></div>
         <p class="collab-desc">${c.desc}</p>

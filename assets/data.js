@@ -232,10 +232,11 @@ window.PAJEK = (function () {
   ];
 
   const MERCH = [
-    { id: "bluza", emoji: "🥼", name: "Bluza Pajek Gamer", price: "119,99 zł", desc: "Ciepła bluza z logo łapki. Kolory: pomarańcz i fiolet. W sam raz na długie wieczory z filmami Pajka.", art: "linear-gradient(135deg,#ff8c1a,#7b2ff7)", tag: "Bestseller" },
+    { id: "bluza", emoji: "🥼", img: "assets/pajek_avatar.jpg", name: "Bluza Pajek Gamer", price: "119,99 zł", desc: "Ciepła bluza z logo łapki. Kolory: pomarańcz i fiolet. W sam raz na długie wieczory z filmami Pajka.", art: "linear-gradient(135deg,#ff8c1a,#7b2ff7)", tag: "Bestseller" },
     { id: "koszulka-sucie", emoji: "👕", name: "Koszulka SUCIE!", price: "59,99 zł", desc: "Koszulka z wielkim napisem SUCIE. Dla tych, którym czasem po prostu się wyrywa.", art: "linear-gradient(135deg,#23203a,#ff8c1a)", tag: "Hit społeczności" },
     { id: "koszulka-34", emoji: "3️⃣4️⃣", name: "Koszulka „34”", price: "59,99 zł", desc: "Minimalistyczna koszulka z magiczną liczbą 34. Zero wyjaśnień — fani wiedzą.", art: "linear-gradient(135deg,#7b2ff7,#00c6ff)", tag: "Limitowana" },
-    { id: "kubek", emoji: "☕", name: "Kubek Łapka", price: "34,00 zł", desc: "Kubek w cenie 34 zł (oczywiście!). Z łapką Pajka. Idealny na kakao podczas oglądania Expedition Antarctica.", art: "linear-gradient(135deg,#ff9a3d,#ff5e8a)", tag: "34 zł!" },
+    { id: "koszulka-tepek", emoji: "🎮", img: "assets/tepek77.jpg", name: "Koszulka Tepek77", price: "64,99 zł", desc: "Koszulka z Teepkiem w masce gazowej — żółte włosy, maska i to spojrzenie, które widziało już wszystko na drodze do Gramby's.", art: "linear-gradient(135deg,#7ddb3a,#1b6e3a)", tag: "Nowość" },
+    { id: "kubek", emoji: "☕", img: "assets/pajek_avatar.jpg", name: "Kubek Łapka", price: "34,00 zł", desc: "Kubek w cenie 34 zł (oczywiście!). Z łapką Pajka. Idealny na kakao podczas oglądania Expedition Antarctica.", art: "linear-gradient(135deg,#ff9a3d,#ff5e8a)", tag: "34 zł!" },
     { id: "naklejki", emoji: "🐾", name: "Naklejki Łapki (zestaw)", price: "19,99 zł", desc: "Zestaw naklejek z łapką, liskiem i napisem SUCIE. Naklej na plecak, zeszyt albo laptop.", art: "linear-gradient(135deg,#2ee6a8,#7b2ff7)", tag: "Zestaw x10" },
     { id: "plakat", emoji: "🖼️", name: "Plakat Expedition Antarctica", price: "39,99 zł", desc: "Plakat inspirowany wyprawą na Antarktydę: śnieg, pingwiny i wielki napis cz.2 jak na miniaturkach.", art: "linear-gradient(135deg,#59c2ff,#ffffff)" },
     { id: "podkladka", emoji: "🖱️", name: "Podkładka pod mysz XL", price: "49,99 zł", desc: "Wielka podkładka z łapką i trasą Kładomotorowców. Mysz ślizga się jak quad po GTA.", art: "linear-gradient(135deg,#1b1035,#b06ab3)" },
@@ -256,14 +257,14 @@ window.PAJEK = (function () {
   /* Współpracownicy Pajka — info od społeczności/fanów */
   const COLLABS = [
     {
-      id: "tepek77", name: "Tepek77", emoji: "🎮",
+      id: "tepek77", name: "Tepek77", emoji: "🎮", img: "assets/tepek77.jpg",
       art: "linear-gradient(135deg,#ff8c1a,#ff5e8a)",
       role: "Road to Gramby's • Jailbreak",
       desc: "Stały kompan pajkowych wypraw. Razem z Pajkiem wyruszają do domku Gramby's (i wracają z niej cało… prawie) oraz grają razem w Jailbreaka. Gdy trzeba, trzyma latarkę i krzyczy razem z nim.",
       videos: ["rDAOw9usYWM", "K5hvhbHtfYw", "iBW__ppTz1U"],
     },
     {
-      id: "creeper6725", name: "Creeper6725", emoji: "💚",
+      id: "creeper6725", name: "Creeper6725", emoji: "💚", img: "assets/creeper6725.jpg",
       art: "linear-gradient(135deg,#2ee6a8,#0f9d63)",
       role: "Cult of the Cryptids",
       desc: "Wystąpił w ekipie nagrywającej łowy na krypty w Robloxie. Czwarte zakończenie z Siren Headem zapamięta każdy widz… a on pewnie najbardziej.",
