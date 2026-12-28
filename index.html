@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>⭐ StarArena — centrum gier, projektów i pomysłów</title>
+  <meta name="description" content="StarArena — nowe centrum StarGhostka: gry, projekty i pomysły.">
+  <meta name="theme-color" content="#0b0e1d">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;900&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--gold:#ffc93d;--gold2:#ffdf8a;--violet:#8b5cf6;--cyan:#3dd6ff;--muted:#a9b4d6;--line:rgba(255,255,255,.10);--card:#161b33}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:#eef1ff;min-height:100vh;
+      background:radial-gradient(900px 520px at 15% -5%,rgba(139,92,246,.35),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(255,201,61,.16),transparent 55%),linear-gradient(180deg,#0d1024,#0b0e1d 45%,#0b0e1d)}
+    .stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:twinkle 3s ease-in-out infinite}
+    @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:.95}}
+    h1,h2,h3{font-family:"Rubik",sans-serif}
+    a{color:var(--gold2)}
+    header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:11px 18px;background:rgba(11,14,29,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:"Rubik";font-weight:900;font-size:21px;letter-spacing:.5px}
+    .brand .star{font-size:26px;animation:bob 2.4s ease-in-out infinite;display:inline-block}
+    @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(12deg)}}
+    .brand em{font-style:normal;color:var(--gold)}
+    nav{display:flex;gap:5px;margin-left:auto;flex-wrap:wrap}
+    nav a{color:var(--muted);text-decoration:none;font-weight:800;font-size:15px;padding:9px 15px;border-radius:999px;transition:.2s}
+    nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+    nav a.active{color:#231a00;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+    main{max-width:1080px;margin:0 auto;padding:26px 18px 60px;position:relative;z-index:1}
+    .hero{text-align:center;padding:36px 10px 8px}
+    .hero-star{font-size:84px;display:inline-block;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 10px 26px rgba(255,201,61,.45))}
+    .hero h1{font-size:clamp(46px,9vw,92px);font-weight:900;line-height:.95;margin:14px 0 8px;letter-spacing:1px}
+    .hero h1 .g{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero h1 .v{background:linear-gradient(90deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-sub{color:var(--muted);font-size:clamp(16px,2.4vw,20px);line-height:1.55;max-width:620px;margin:0 auto}
+    .page-title{font-size:clamp(28px,4.5vw,42px);font-weight:900;margin:8px 0 8px;background:linear-gradient(90deg,var(--gold2),#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .page-intro{color:var(--muted);max-width:720px;line-height:1.6;margin:0 0 22px;font-size:16.5px}
+    .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:30px}
+    .tile{background:linear-gradient(165deg,#1d2342,#141830);border:1px solid var(--line);border-radius:20px;padding:28px 18px;text-align:center;text-decoration:none;color:#eef1ff;transition:.22s;display:block}
+    .tile:hover{transform:translateY(-5px) scale(1.02);border-color:var(--gold);box-shadow:0 16px 34px rgba(255,201,61,.22)}
+    .tile .t-emoji{font-size:46px;display:block;margin-bottom:12px}
+    .tile b{font-family:"Rubik";font-size:20px;display:block;margin-bottom:6px}
+    .tile span{color:var(--muted);font-weight:700;font-size:14px;line-height:1.5;display:block}
+    .card{background:linear-gradient(180deg,#1a2040,#141830);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+    .soon-emoji{font-size:56px;display:block;margin-bottom:12px}
+    .chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+    .chip{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:800;font-size:14px;color:var(--muted)}
+    form label{display:block;font-weight:800;margin:0 0 12px;color:var(--muted);text-align:left}
+    .ctl{display:block;width:100%;margin-top:6px;background:#0d1126;color:#eef1ff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-weight:700;font-size:15px}
+    .ctl:focus{outline:none;border-color:var(--gold)}
+    .btn{display:inline-block;text-decoration:none;font-weight:900;font-size:16px;color:#231a00;background:linear-gradient(90deg,var(--gold),var(--gold2));border:none;border-radius:999px;padding:12px 26px;cursor:pointer;transition:.2s;box-shadow:0 6px 18px rgba(255,201,61,.35)}
+    .btn:hover{transform:translateY(-2px) scale(1.02)}
+    .ideas-list{list-style:none;padding:0;margin:20px 0 0}
+    .ideas-list li{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;line-height:1.5;text-align:left}
+    .ideas-list .idea-emoji{font-size:22px;flex:none}
+    .ideas-list small{color:var(--muted);display:block;font-weight:700}
+    .idea-del{margin-left:auto;background:none;border:none;color:#ff8a8a;font-size:16px;flex:none;cursor:pointer}
+    .empty-note{color:var(--muted);font-weight:700;text-align:center;padding:22px}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:linear-gradient(90deg,var(--gold),var(--gold2));color:#231a00;font-weight:900;padding:13px 24px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:100;font-size:15px;max-width:92vw;text-align:center}
+    footer{text-align:center;padding:30px 20px 40px;color:#7e8ab0;font-size:13.5px;font-weight:700;line-height:1.6;position:relative;z-index:1}
+    @media (max-width:640px){nav{margin-left:0}header{flex-wrap:wrap}}
+    @media (prefers-reduced-motion:reduce){.brand .star,.hero-star{animation:none}.stars i{animation:none}}
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true" id="stars"></div>
+
+  <header>
+    <a class="brand" href="#start" data-nav="start"><span class="star">⭐</span><span>STAR<em>ARENA</em></span></a>
+    <nav aria-label="Nawigacja StarArena">
+      <a href="#start" data-nav="start">Start</a>
+      <a href="#gry" data-nav="gry">🎮 Gry</a>
+      <a href="#projekty" data-nav="projekty">🛠️ Projekty</a>
+      <a href="#pomysly" data-nav="pomysly">💡 Pomysły</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page" id="page-start">
+      <div class="hero">
+        <span class="hero-star">⭐</span>
+        <h1><span class="g">STAR</span><span class="v">ARENA</span></h1>
+        <p class="hero-sub">Nowe centrum StarGhostka ⭐<br>Gry, projekty i pomysły — wszystko w jednym miejscu sceny.</p>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="#gry" data-nav="gry"><span class="t-emoji">🎮</span><b>Gry</b><span>Tu wkrótce wylądują gry StarAreny.</span></a>
+        <a class="tile" href="#projekty" data-nav="projekty"><span class="t-emoji">🛠️</span><b>Projekty</b><span>Większe przedsięwzięcia i budowle.</span></a>
+        <a class="tile" href="#pomysly" data-nav="pomysly"><span class="t-emoji">💡</span><b>Pomysły</b><span>Tablica pomysłów — wrzuć własny!</span></a>
+      </div>
+    </section>
+
+    <section class="page" id="page-gry" hidden>
+      <h2 class="page-title">🎮 Gry</h2>
+      <p class="page-intro">Sekcja gier StarAreny jest w przygotowaniu. Wkrótce pojawią się tu gry — na razie możesz wrzucić własny pomysł w zakładce Pomysły!</p>
+      <div class="card">
+        <span class="soon-emoji">🕹️</span>
+        <h3 style="margin:0 0 10px;font-size:22px">Gry wkrótce…</h3>
+        <p style="color:var(--muted);line-height:1.65;margin:0;font-weight:700">Arena się buduje. Gdy pojawią się pierwsze gry, znajdziesz je właśnie tutaj — gotowe do grania prosto w przeglądarce.</p>
+        <div class="chips" aria-label="Planowane kategorie gier">
+          <span class="chip">🏎️ Wyścigowe</span>
+          <span class="chip">🕹️ Zręcznościowe</span>
+          <span class="chip">🧩 Logiczne</span>
+          <span class="chip">🏰 Przygodowe</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-projekty" hidden>
+      <h2 class="page-title">🛠️ Projekty</h2>
+      <p class="page-intro">Tu będą lądować większe projekty StarAreny — strony, narzędzia i inne budowle sceny.</p>
+      <div class="card">
+        <span class="soon-emoji">🚧</span>
+        <h3 style="margin:0 0 10px;font-size:22px">Projekty wkrótce…</h3>
+        <p style="color:var(--muted);line-height:1.65;margin:0;font-weight:700">Na razie strona się rozgrzewa. Pierwsze projekty pojawią się tutaj, gdy będą gotowe do pokazania światu.</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-pomysly" hidden>
+      <h2 class="page-title">💡 Pomysły</h2>
+      <p class="page-intro">Tablica pomysłów StarAreny — dorzuć własny pomysł na grę albo projekt. Zapisuje się tylko w tej przeglądarce.</p>
+      <div class="card">
+        <form id="ideaForm">
+          <label>Twój nick<input class="ctl" id="ideaNick" maxlength="30" placeholder="np. StarFan" required></label>
+          <label>Pomysł<input class="ctl" id="ideaText" maxlength="140" placeholder="np. gra wyścigowa po asteroidach 🚀" required></label>
+          <button class="btn" type="submit">⭐ Dodaj pomysł</button>
+        </form>
+        <ul class="ideas-list" id="ideasList"></ul>
+        <p class="empty-note" id="ideasEmpty">⭐ Brak pomysłów — bądź pierwszy!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>⭐ STARARENA ⭐<br>gry • projekty • pomysły</footer>
+  <div class="toast" id="toast" hidden role="status"></div>
+
+  <script>
+  (function () {
+    "use strict";
+    /* gwiazdki w tle */
+    var stars = document.getElementById("stars");
+    for (var i = 0; i < 70; i++) {
+      var st = document.createElement("i");
+      st.style.left = (Math.random() * 100) + "%";
+      st.style.top = (Math.random() * 100) + "%";
+      st.style.animationDelay = (Math.random() * 3) + "s";
+      var sz = 1.5 + Math.random() * 2.5;
+      st.style.width = sz + "px"; st.style.height = sz + "px";
+      stars.appendChild(st);
+    }
+
+    /* routing zakładek */
+    var PAGES = { start: "page-start", gry: "page-gry", projekty: "page-projekty", pomysly: "page-pomysly" };
+    function navigate(page) {
+      if (!PAGES[page]) page = "start";
+      Object.keys(PAGES).forEach(function (name) {
+        document.getElementById(PAGES[name]).hidden = name !== page;
+      });
+      document.querySelectorAll("nav a").forEach(function (a) {
+        a.classList.toggle("active", a.getAttribute("data-nav") === page);
+      });
+      window.scrollTo({ top: 0 });
+    }
+    function route() {
+      navigate(decodeURIComponent(location.hash.replace("#", "")).split("?")[0] || "start");
+    }
+    window.addEventListener("hashchange", route);
+
+    /* toast */
+    var toastTimer = null;
+    function toast(msg) {
+      var t = document.getElementById("toast");
+      t.textContent = msg; t.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.hidden = true; }, 2400);
+    }
+
+    /* pomysły (localStorage) */
+    var KEY = "stararena_pomysly";
+    var EMOJIS = ["⭐", "🚀", "🎮", "💡", "🌟", "🪐", "👾", "🔥"];
+    function loadIdeas() {
+      try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
+    }
+    function saveIdeas(list) {
+      try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+    }
+    function emojiFor(text) {
+      var h = 0;
+      for (var i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) >>> 0;
+      return EMOJIS[h % EMOJIS.length];
+    }
+    function esc(s) {
+      return s.replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    function renderIdeas() {
+      var list = loadIdeas();
+      var ul = document.getElementById("ideasList");
+      ul.innerHTML = list.map(function (idea, i) {
+        return '<li><span class="idea-emoji">' + emojiFor(idea.text) + '</span><span><b>' + esc(idea.text) + '</b><small>— ' + esc(idea.nick) + '</small></span>' +
+          '<button type="button" class="idea-del" data-del="' + i + '" aria-label="Usuń pomysł">✕</button></li>';
+      }).join("");
+      document.getElementById("ideasEmpty").hidden = list.length > 0;
+    }
+    renderIdeas();
+
+    document.getElementById("ideaForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nick = document.getElementById("ideaNick").value.trim();
+      var text = document.getElementById("ideaText").value.trim();
+      if (!nick || !text) return;
+      var list = loadIdeas();
+      list.unshift({ nick: nick, text: text });
+      saveIdeas(list);
+      e.target.reset();
+      renderIdeas();
+      toast("⭐ Pomysł dodany na tablicę!");
+    });
+    document.getElementById("ideasList").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-del]");
+      if (!b) return;
+      var list = loadIdeas();
+      list.splice(Number(b.getAttribute("data-del")), 1);
+      saveIdeas(list);
+      renderIdeas();
+    });
+
+    route();
+  })();
+  </script>
+</body>
+</html>
