@@ -1,0 +1,41 @@
+name: Verify TheXTech local launcher
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the session branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/a7db0fd6-game-center
+          fetch-depth: 0
+      - name: Install Playwright and Chromium
+        run: |
+          rm -rf /tmp/browser-test
+          npm install --prefix /tmp/browser-test playwright@1.66.1 --no-audit --no-fund
+          node /tmp/browser-test/node_modules/playwright/cli.js install chromium
+      - name: Extract the official package
+        run: |
+          rm -rf /tmp/thextech-web
+          mkdir -p /tmp/thextech-web
+          tar -xzf runtime.tar.gz -C /tmp/thextech-web
+      - name: Start the local launcher
+        run: |
+          node scripts/thextech-server.mjs --runtime /tmp/thextech-web/thextech-super-mario-bros-x --episode smbx/data/fixtures --port 8081 >/tmp/thextech-launcher.log 2>&1 &
+          echo $! >/tmp/thextech-launcher.pid
+      - name: Run direct PLAY, world, and editor checks
+        run: |
+          BASE_URL=http://127.0.0.1:8081 OUT_DIR=/tmp/thextech-smoke NODE_PATH=/tmp/browser-test/node_modules node scripts/thextech-browser-smoke.cjs
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: thextech-direct-browser-evidence
+          path: /tmp/thextech-smoke
+          if-no-files-found: error
