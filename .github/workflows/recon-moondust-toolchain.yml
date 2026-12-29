@@ -2,6 +2,9 @@ name: Recon Moondust toolchain
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/recon-moondust-toolchain.yml
 
 jobs:
   toolchain:
