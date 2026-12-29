@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fsp from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { createTheXTechServer, episodeManifest } from '../scripts/thextech-server.mjs';
+
+test('TheXTech launcher maps episode files and serves the direct-launch bootstrap', async (t) => {
+  const temporary = await fsp.mkdtemp(path.join(os.tmpdir(), 'thextech-launcher-'));
+  t.after(() => fsp.rm(temporary, { recursive: true, force: true }));
+  const runtime = path.join(temporary, 'runtime');
+  const episode = path.join(temporary, 'episode');
+  await fsp.mkdir(runtime, { recursive: true });
+  await fsp.mkdir(path.join(episode, 'graphics/blocks'), { recursive: true });
+  await fsp.writeFile(path.join(runtime, 'smbx.js'), '/* test */');
+  await fsp.writeFile(path.join(runtime, 'smbx.data'), 'data');
+  await fsp.writeFile(path.join(runtime, 'index.html'), '<script>var Module={preRun:[]};</script><script async src=smbx.js></script>');
+  await fsp.writeFile(path.join(episode, 'level0.lvl'), '64\n');
+  await fsp.writeFile(path.join(episode, 'world.wld'), '64\n');
+  await fsp.writeFile(path.join(episode, 'graphics/blocks/block-1.png'), 'png');
+  const manifest = await episodeManifest(episode);
+  assert.ok(manifest.files.some((file) => file.virtual === '/worlds/the invasion 2/level0.lvl'));
+  assert.ok(manifest.files.some((file) => file.virtual === '/graphics/block/block-1.png'));
+  const { server } = createTheXTechServer({ runtimeDirectory: runtime, episodeDirectory: episode });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const game = await (await fetch(`${base}/game?mode=play`)).text();
+  assert.match(game, /launcher-bootstrap\.js/);
+  const bootstrap = await (await fetch(`${base}/launcher-bootstrap.js`)).text();
+  assert.match(bootstrap, /FS_createDataFile/);
+  assert.match(bootstrap, /addRunDependency\('local-episode-files'\)/);
+  assert.match(bootstrap, /packagedDataReady/);
+  assert.match(bootstrap, /level0\.lvl/);
+  assert.doesNotMatch(bootstrap, /FS_preloadFile\(/);
+  assert.equal(await (await fetch(`${base}/episode/level0.lvl`)).text(), '64\n');
+  assert.equal((await fetch(`${base}/episode/not-present.lvl`)).status, 404);
+});

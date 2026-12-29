@@ -1,0 +1,152 @@
+name: Recon Moondust toolchain
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/recon-moondust-toolchain.yml
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  toolchain:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out diagnostic inputs
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Install Emscripten SDK
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 https://github.com/emscripten-core/emsdk.git /tmp/emsdk
+          /tmp/emsdk/emsdk install 3.1.45
+          /tmp/emsdk/emsdk activate 3.1.45
+          source /tmp/emsdk/emsdk_env.sh
+          emcc --version
+          du -sh /tmp/emsdk
+      - name: Fetch engine and configuration sources
+        run: |
+          set -euxo pipefail
+          exec > >(tee /tmp/recon-fetch.log) 2>&1
+          git clone --depth 1 https://github.com/Emral/Moondust-Project-SMBX2.git /tmp/moondust
+          git -C /tmp/moondust submodule update --init --recursive --depth 1
+          git clone --depth 1 https://github.com/WohlSoft/SMBX-64-Compatibility.git /tmp/smbx64
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('/tmp/moondust/_common/library_libpng.cmake')
+          s = p.read_text()
+          old = '"-DZLIB_INCLUDE_DIR=${DEPENDENCIES_INSTALL_DIR}/include"'
+          assert old in s
+          s = s.replace(old, old + '\n            "-DZLIB_INCLUDE_DIRS=${DEPENDENCIES_INSTALL_DIR}/include"')
+          p.write_text(s)
+
+          # Moondust's EM_ASM callbacks must use the exported Module.ccall bridge.
+          # TheXTech's Emscripten build uses the same bridge and linker setting.
+          p = Path('/tmp/moondust/Engine/common_features/app_path.cpp')
+          s = p.read_text()
+          old = "ccall('unlockLoadingCustomState', 'v')"
+          assert s.count(old) == 2
+          p.write_text(s.replace(old, "Module.ccall('unlockLoadingCustomState', 'v')"))
+
+          p = Path('/tmp/moondust/Engine/CMakeLists.txt')
+          lines = p.read_text().splitlines()
+          index = next(i for i, line in enumerate(lines)
+                       if 'EXPORTED_FUNCTIONS' in line and '_unlockLoadingCustomState' in line)
+          lines.insert(index + 1,
+                       '    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s EXPORTED_RUNTIME_METHODS=ccall")')
+          p.write_text('\n'.join(lines) + '\n')
+          PY
+          mkdir -p /tmp/smbx2-diagnostic/worlds/diagnostic
+          cp recon-inputs/level0.lvl /tmp/smbx2-diagnostic/worlds/diagnostic/level0.lvl
+          cp recon-inputs/world.wld /tmp/smbx2-diagnostic/worlds/diagnostic/world.wld
+      - name: Configure Emscripten engine build
+        run: |
+          set -euxo pipefail
+          exec > >(tee /tmp/recon-configure.log) 2>&1
+          python3 -m pip install --user cmake==3.31.10
+          source /tmp/emsdk/emsdk_env.sh
+          export PATH="$HOME/.local/bin:$PATH"
+          emcmake cmake -S /tmp/moondust -B /tmp/moondust-wasm \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DPGE_ENABLE_QT=OFF \
+            -DPGE_BUILD_ENGINE=ON \
+            -DPGE_BUILD_GIFS2PNG=OFF \
+            -DPGE_BUILD_PNG2GIFS=OFF \
+            -DPGE_BUILD_LAZYFIXTOOL=OFF \
+            -DPGE_BUILD_PALETTEFILTER=OFF \
+            -DPGE_PRELOAD_CONFIG_PACK=/tmp/smbx64 \
+            -DPGE_PRELOAD_CONFIG_PACK_NAME=SMBX-64-Compatibility \
+            -DPGE_PRELOAD_EPISODE=/tmp/smbx2-diagnostic/worlds/diagnostic \
+            -DPGE_PRELOAD_EPISODE_NAME=diagnostic
+      - name: Build Emscripten engine
+        run: |
+          set -euxo pipefail
+          exec > >(tee /tmp/recon-build.log) 2>&1
+          source /tmp/emsdk/emsdk_env.sh
+          cmake --build /tmp/moondust-wasm --target pge_engine -j2
+          mkdir -p browser-build
+          cp -a /tmp/moondust-wasm/bin/. browser-build/
+          find /tmp/moondust-wasm -maxdepth 2 -type f -name '*.data' -exec cp -t browser-build {} +
+          find browser-build -maxdepth 1 -type f -exec ls -lh {} \;
+      - name: Smoke-test diagnostic engine in Chromium
+        run: |
+          set -euxo pipefail
+          exec > >(tee /tmp/recon-smoke.log) 2>&1
+          npm install --prefix /tmp/pw playwright@1.48.2 --no-audit --no-fund
+          /tmp/pw/node_modules/.bin/playwright install chromium
+          entry=$(find browser-build -name 'pge_engine.html' -print -quit)
+          test -n "$entry"
+          serve_dir=$(dirname "$entry")
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory "$serve_dir" >/tmp/recon-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          sleep 2
+          NODE_PATH=/tmp/pw/node_modules node - <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless: true, args: ['--no-sandbox']});
+            const page = await browser.newPage({viewport: {width: 1280, height: 720}});
+            const messages = [];
+            page.on('console', msg => messages.push(`console ${msg.type()}: ${msg.text()}`));
+            page.on('pageerror', err => messages.push(`pageerror: ${err.message}`));
+            await page.goto('http://127.0.0.1:8080/pge_engine.html', {waitUntil: 'load', timeout: 60000});
+            await page.waitForTimeout(30000);
+            const info = await page.evaluate(() => ({
+              title: document.title,
+              body: document.body.innerText.slice(0, 2000),
+              canvases: [...document.querySelectorAll('canvas')].map(c => ({width: c.width, height: c.height}))
+            }));
+            console.log(JSON.stringify({info, messages}, null, 2));
+            const pageErrors = messages.filter(message => message.startsWith('pageerror:'));
+            if (pageErrors.length) throw new Error(pageErrors.join('\n'));
+            if (info.body.includes('Exception thrown')) throw new Error(info.body);
+            if (!info.canvases.length) throw new Error('No canvas was created');
+            await page.screenshot({path: '/tmp/moondust-smoke.png'});
+            await browser.close();
+          })().catch(err => { console.error(err); process.exit(1); });
+          JS
+      - name: Report diagnostic results
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const nl = String.fromCharCode(10);
+            let report = 'Diagnostic Moondust Emscripten run finished. These logs are not gameplay acceptance evidence.' + nl + nl;
+            for (const name of ['fetch', 'configure', 'build', 'smoke']) {
+              const path = `/tmp/recon-${name}.log`;
+              if (fs.existsSync(path)) {
+                const lines = fs.readFileSync(path, 'utf8').split(nl);
+                report += nl + '### ' + name + nl + nl + '```text' + nl + lines.slice(-180).join(nl) + nl + '```' + nl + nl;
+              }
+            }
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: 28,
+              body: report.slice(-60000)
+            });

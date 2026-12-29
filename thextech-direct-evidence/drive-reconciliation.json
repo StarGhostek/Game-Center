@@ -1,0 +1,34 @@
+{
+  "schema": "drive-reconciliation-diagnostic/v1",
+  "checkedAt": "2026-12-29T16:36:07Z",
+  "method": "Read-only Google Drive list_files/get_file queries, including exact-name batches for every manifest music and sound source filename. No Drive mutation was performed.",
+  "episode": {
+    "folderId": "1HXkizowEGL5CXODoEm1eHLiqM05J0Ngf",
+    "name": "the invasion 2",
+    "worldFileId": "1lXiZU5oM3R8sBEpNDy83qoYHbJxfbnmT",
+    "worldName": "world.wld",
+    "worldSize": 186191,
+    "worldParentMatchesEpisode": true
+  },
+  "driveAudioInventory": {
+    "musicFolderId": "1HuWbDtXAg1J8Qg21YPG_aPTF64FNaKJO",
+    "manifestMusicSourceFiles": 74,
+    "musicSourceFilesPresentByExactName": 74,
+    "musicSourceFilesMissing": [],
+    "soundFolderId": "109ZOYqJ0cA6JH0y4I3gkbBMsoP9YqTKx",
+    "manifestSoundSourceFiles": 91,
+    "soundSourceFilesPresentByExactName": 91,
+    "soundSourceFilesMissing": []
+  },
+  "localCacheAndManifest": {
+    "localCacheFiles": 252,
+    "localCacheAudioFiles": 0,
+    "manifestSourceLocalFiles": 264,
+    "manifestLocalMusicFlags": 18,
+    "manifestLocalSoundFlags": 16,
+    "manifestPathsAbsentFromCurrentCache": 138,
+    "currentCachePathsUnlistedInManifest": 126,
+    "exampleLayoutDifference": "The manifest contains graphics/blocks/... paths while the current cache contains graphics/block/... paths."
+  },
+  "interpretation": "All 74 non-empty music source filenames and all 91 sound source filenames are present in their known Drive folders by exact-name metadata queries. The current local cache does not contain those audio files, and the checked-in manifest's local flags/path list are stale relative to that cache. Drive presence by name is not proof of downloaded bytes, browser decoding, complete recursive inventory, or redistribution rights."
+}

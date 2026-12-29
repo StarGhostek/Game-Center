@@ -1,0 +1,36 @@
+{
+  "schema": "thextech-save-reload-diagnostic/v1",
+  "checkedAt": "2026-12-29T16:36:07Z",
+  "scope": "Local TheXTech compatibility preview; this is not gameplay, export, or redistribution acceptance.",
+  "editorSaveReload": {
+    "level": "/worlds/the invasion 2/level0.lvl",
+    "hashAlgorithm": "FNV-1a 32-bit over bytes read from the browser's global Emscripten FS",
+    "before": { "size": 35156, "hash": "7482952a" },
+    "afterEditorSave": { "size": 35495, "hash": "c0406706" },
+    "afterPageReload": { "size": 35156, "hash": "7482952a" },
+    "inSessionSaveObserved": true,
+    "persistentAcrossReload": false,
+    "pageErrors": [],
+    "screenshotCaptureErrors": [
+      "editor-ready: TimeoutError after 20000ms",
+      "file-menu: TimeoutError after 20000ms",
+      "after-save: TimeoutError after 20000ms"
+    ],
+    "interpretation": "The editor wrote different bytes during the session, but the next page load restored the original episode file. A canvas screenshot was not used as save evidence."
+  },
+  "filesystem": {
+    "episodeRoot": "/worlds/the invasion 2",
+    "episodeStorage": "MEMFS files created by the launcher with FS_createDataFile",
+    "officialIdbfsMounts": ["/settings", "/user"],
+    "sourceEvidence": "TheXTech AppPath Emscripten initialization mounts IDBFS at /settings and /user; the launcher separately preloads episode files under /worlds.",
+    "conclusion": "The official user/settings persistence does not make the launcher's /worlds episode files persistent."
+  },
+  "acceptance": {
+    "play": "Not established by the retained visual/structural checks.",
+    "world": "Not established by the retained visual/structural checks.",
+    "editorSave": "In-session byte change observed; persistent editor saving is not accepted.",
+    "persistence": "Failed the page-reload check.",
+    "export": "Not established; no browser download/export behavior was verified.",
+    "rightsClearance": "Unresolved."
+  }
+}

@@ -1,3 +1,4 @@
 # Original Drive downloads and other large/local asset caches.
 google_drive/
 node_modules/
+.cache/

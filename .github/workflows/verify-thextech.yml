@@ -1,0 +1,65 @@
+name: Verify TheXTech local launcher
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/84ceaf31-game-center
+    paths:
+      - scripts/thextech-*.mjs
+      - scripts/thextech-*.cjs
+      - scripts/inspect-thextech-package.mjs
+      - smbx/pge.js
+      - .github/workflows/verify-thextech.yml
+
+permissions:
+  contents: write
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the session branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/84ceaf31-game-center
+          fetch-depth: 0
+      - name: Install Playwright and Chromium
+        run: |
+          rm -rf /tmp/browser-test
+          npm install --prefix /tmp/browser-test playwright@1.66.1 --no-audit --no-fund
+          node /tmp/browser-test/node_modules/playwright/cli.js install chromium
+      - name: Download and extract the official package
+        run: |
+          rm -rf /tmp/thextech-web /tmp/thextech-runtime.tar.gz
+          mkdir -p /tmp/thextech-web
+          curl -fL --retry 3 \
+            https://github.com/TheXTech/TheXTech/releases/download/v1.7.4.3/super-mario-bros-x-thextech-v1.7.4.3-web.tar.gz \
+            -o /tmp/thextech-runtime.tar.gz
+          tar -xzf /tmp/thextech-runtime.tar.gz -C /tmp/thextech-web
+      - name: Start the local launcher
+        run: |
+          node scripts/thextech-server.mjs --runtime /tmp/thextech-web/thextech-super-mario-bros-x --episode smbx/data/fixtures --port 8081 >/tmp/thextech-launcher.log 2>&1 &
+          echo $! >/tmp/thextech-launcher.pid
+      - name: Audit the packaged episode
+        run: |
+          mkdir -p /tmp/thextech-smoke
+          node scripts/inspect-thextech-package.mjs --runtime /tmp/thextech-web/thextech-super-mario-bros-x --output /tmp/thextech-smoke/package-report.json
+      - name: Run direct PLAY, world, and editor checks
+        run: |
+          BASE_URL=http://127.0.0.1:8081 OUT_DIR=/tmp/thextech-smoke NODE_PATH=/tmp/browser-test/node_modules node scripts/thextech-browser-smoke.cjs
+      - name: Save browser evidence on the session branch
+        if: always()
+        run: |
+          if [ -d /tmp/thextech-smoke ]; then
+            mkdir -p thextech-direct-evidence
+            cp /tmp/thextech-smoke/*.json thextech-direct-evidence/ 2>/dev/null || true
+            cp /tmp/thextech-smoke/*.png thextech-direct-evidence/ 2>/dev/null || true
+            git config user.name 'arena-bot'
+            git config user.email 'arena-bot@users.noreply.github.com'
+            git add thextech-direct-evidence
+            if ! git diff --cached --quiet; then
+              git commit -m 'Record direct TheXTech browser evidence'
+              git push origin HEAD:arena/84ceaf31-game-center
+            fi
+          fi
