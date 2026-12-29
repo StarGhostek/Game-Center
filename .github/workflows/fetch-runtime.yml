@@ -59,16 +59,21 @@ jobs:
               await page.mouse.up();
               await page.waitForTimeout(6000);
               await snap('thextech-after-click');
-              await page.keyboard.press('Enter');
-              await page.waitForTimeout(3000);
-              await snap('thextech-after-enter');
-              await page.keyboard.press('ArrowDown');
-              await page.keyboard.press('Enter');
+              await page.locator('canvas').focus();
+              const press = async (key) => {
+                await page.keyboard.down(key);
+                await page.waitForTimeout(250);
+                await page.keyboard.up(key);
+                await page.waitForTimeout(1500);
+              };
+              await press('Enter');
+              await page.waitForTimeout(2500);
+              await snap('thextech-episode-list');
+              await press('ArrowDown');
+              await snap('thextech-episode-down');
+              await press('Enter');
               await page.waitForTimeout(4000);
-              await snap('thextech-after-down-enter');
-              await page.keyboard.press('Enter');
-              await page.waitForTimeout(5000);
-              await snap('thextech-after-second-enter');
+              await snap('thextech-episode-selected');
             } catch (error) {
               report.fatal = String(error && error.stack || error);
             } finally {
@@ -84,11 +89,11 @@ jobs:
           cp /tmp/thextech-browser-report.json thextech-browser-report.json
           cp /tmp/thextech-initial.png thextech-initial.png
           cp /tmp/thextech-after-click.png thextech-after-click.png
-          cp /tmp/thextech-after-enter.png thextech-after-enter.png
-          cp /tmp/thextech-after-down-enter.png thextech-after-down-enter.png
-          cp /tmp/thextech-after-second-enter.png thextech-after-second-enter.png
+          cp /tmp/thextech-episode-list.png thextech-episode-list.png
+          cp /tmp/thextech-episode-down.png thextech-episode-down.png
+          cp /tmp/thextech-episode-selected.png thextech-episode-selected.png
           git config user.name 'arena-bot'
           git config user.email 'arena-bot@users.noreply.github.com'
-          git add thextech-browser-report.json thextech-initial.png thextech-after-click.png thextech-after-enter.png thextech-after-down-enter.png thextech-after-second-enter.png
+          git add thextech-browser-report.json thextech-initial.png thextech-after-click.png thextech-episode-list.png thextech-episode-down.png thextech-episode-selected.png
           git commit -m 'Record temporary TheXTech browser test' || true
           git push origin HEAD:arena/a7db0fd6-game-center
