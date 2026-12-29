@@ -4,10 +4,37 @@
     {
       "mode": "play",
       "url": "http://127.0.0.1:8081/game?mode=play&sound=0",
-      "console": [],
-      "errors": [
-        "ErrnoError: ErrnoError"
+      "console": [
+        {
+          "type": "log",
+          "text": "== App Path is /"
+        },
+        {
+          "type": "log",
+          "text": "== Assets Path is /"
+        },
+        {
+          "type": "log",
+          "text": "== User Path is /user/"
+        },
+        {
+          "type": "warning",
+          "text": "[.WebGL-0x200c00320a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+        },
+        {
+          "type": "warning",
+          "text": "[.WebGL-0x200c00320a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+        },
+        {
+          "type": "warning",
+          "text": "[.WebGL-0x200c00320a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+        },
+        {
+          "type": "warning",
+          "text": "[.WebGL-0x200c00320a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        }
       ],
+      "errors": [],
       "requestsFailed": [],
       "episodeRequests": [
         "http://127.0.0.1:8081/episode/graphics%2Fbackground%2Fbackground-1.png",
@@ -154,22 +181,34 @@
         "/tmp/thextech-smoke/play-moved.png"
       ],
       "arguments": [
+        "./this.program",
         "/worlds/the invasion 2/level0.lvl",
         "--no-sound"
       ],
-      "status": "Preparing... (NaN/NaN)",
+      "status": "",
       "canvas": {
-        "width": 300,
-        "height": 150
+        "width": 1280,
+        "height": 800
       }
     },
     {
       "mode": "world",
       "url": "http://127.0.0.1:8081/game?mode=world&sound=0",
-      "console": [],
-      "errors": [
-        "ErrnoError: ErrnoError"
+      "console": [
+        {
+          "type": "log",
+          "text": "== App Path is /"
+        },
+        {
+          "type": "log",
+          "text": "== Assets Path is /"
+        },
+        {
+          "type": "log",
+          "text": "== User Path is /user/"
+        }
       ],
+      "errors": [],
       "requestsFailed": [],
       "episodeRequests": [
         "http://127.0.0.1:8081/episode/graphics%2Fbackground%2Fbackground-1.png",
@@ -315,22 +354,34 @@
         "/tmp/thextech-smoke/world-ready.png"
       ],
       "arguments": [
+        "./this.program",
         "/worlds/the invasion 2/world.wld",
         "--no-sound"
       ],
-      "status": "Preparing... (NaN/NaN)",
+      "status": "",
       "canvas": {
-        "width": 300,
-        "height": 150
+        "width": 1280,
+        "height": 800
       }
     },
     {
       "mode": "editor",
       "url": "http://127.0.0.1:8081/game?mode=editor&sound=0",
-      "console": [],
-      "errors": [
-        "ErrnoError: ErrnoError"
+      "console": [
+        {
+          "type": "log",
+          "text": "== App Path is /"
+        },
+        {
+          "type": "log",
+          "text": "== Assets Path is /"
+        },
+        {
+          "type": "log",
+          "text": "== User Path is /user/"
+        }
       ],
+      "errors": [],
       "requestsFailed": [],
       "episodeRequests": [
         "http://127.0.0.1:8081/episode/graphics%2Fbackground%2Fbackground-1.png",
@@ -476,21 +527,18 @@
         "/tmp/thextech-smoke/editor-ready.png"
       ],
       "arguments": [
+        "./this.program",
         "/worlds/the invasion 2/level0.lvl",
         "--editor",
         "--no-sound"
       ],
-      "status": "Downloading data... ",
+      "status": "",
       "canvas": {
-        "width": 300,
-        "height": 150
+        "width": 1280,
+        "height": 800
       }
     }
   ],
-  "errors": [
-    "play: ErrnoError: ErrnoError",
-    "world: ErrnoError: ErrnoError",
-    "editor: ErrnoError: ErrnoError"
-  ],
+  "errors": [],
   "requestsFailed": []
 }
