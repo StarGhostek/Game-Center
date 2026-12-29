@@ -1,0 +1,24 @@
+name: Fetch TheXTech web runtime for local inspection
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download official SMBX WebAssembly release
+        run: |
+          curl -fL --retry 3 \
+            https://github.com/TheXTech/TheXTech/releases/download/v1.7.4.3/super-mario-bros-x-thextech-v1.7.4.3-web.tar.gz \
+            -o runtime.tar.gz
+          tar -tzf runtime.tar.gz | head -80
+      - name: Upload runtime archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: thextech-smbx-web-v1.7.4.3
+          path: runtime.tar.gz
+          retention-days: 2
