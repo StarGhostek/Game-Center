@@ -10,6 +10,10 @@ jobs:
   toolchain:
     runs-on: ubuntu-22.04
     steps:
+      - name: Check out diagnostic inputs
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
       - name: Install Emscripten SDK
         run: |
           set -euxo pipefail
