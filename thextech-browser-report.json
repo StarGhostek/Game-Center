@@ -3,7 +3,7 @@
   "console": [
     {
       "type": "info",
-      "text": "TheXTech service worker update to wohlsoft-smbx-thextech-stable-1.3.7.x-8aac0d6 initialized: starting download. (Tue Dec 29 2026 10:37:05 GMT+0000 (Coordinated Universal Time))"
+      "text": "TheXTech service worker update to wohlsoft-smbx-thextech-stable-1.3.7.x-8aac0d6 initialized: starting download. (Tue Dec 29 2026 10:40:15 GMT+0000 (Coordinated Universal Time))"
     },
     {
       "type": "log",
@@ -19,19 +19,19 @@
     },
     {
       "type": "warning",
-      "text": "[.WebGL-0x1d1400321000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      "text": "[.WebGL-0x26a400321000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
     },
     {
       "type": "warning",
-      "text": "[.WebGL-0x1d1400321000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      "text": "[.WebGL-0x26a400321000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
     },
     {
       "type": "warning",
-      "text": "[.WebGL-0x1d1400321000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      "text": "[.WebGL-0x26a400321000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
     },
     {
       "type": "warning",
-      "text": "[.WebGL-0x1d1400321000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      "text": "[.WebGL-0x26a400321000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
     },
     {
       "type": "warning",
@@ -39,7 +39,7 @@
     },
     {
       "type": "info",
-      "text": "TheXTech service worker update to wohlsoft-smbx-thextech-stable-1.3.7.x-8aac0d6 initialized: starting download. (Tue Dec 29 2026 10:38:00 GMT+0000 (Coordinated Universal Time))"
+      "text": "TheXTech service worker update to wohlsoft-smbx-thextech-stable-1.3.7.x-8aac0d6 initialized: starting download. (Tue Dec 29 2026 10:41:10 GMT+0000 (Coordinated Universal Time))"
     },
     {
       "type": "log",
@@ -96,6 +96,18 @@
     {
       "name": "thextech-editor-open",
       "path": "/tmp/thextech-editor-open.png"
+    },
+    {
+      "name": "thextech-editor-new-world-prompt",
+      "path": "/tmp/thextech-editor-new-world-prompt.png"
+    },
+    {
+      "name": "thextech-editor-new-world-filled",
+      "path": "/tmp/thextech-editor-new-world-filled.png"
+    },
+    {
+      "name": "thextech-editor-created",
+      "path": "/tmp/thextech-editor-created.png"
     }
   ],
   "thextech-initial": {
@@ -188,5 +200,35 @@
     },
     "body": ""
   },
-  "serverLog": "127.0.0.1 - - [29/Dec/2026 10:37:05] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:37:05] \"GET /smbx.js HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:37:05] \"GET /smbx.data HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:37:05] \"GET /smbx.wasm HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:37:05] \"GET /sw.js HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:38:00] \"GET /smbx.data HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:38:00] \"GET /smbx.wasm HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:38:00] \"GET /sw.js HTTP/1.1\" 304 -\n"
+  "thextech-editor-new-world-prompt": {
+    "status": "",
+    "canvas": {
+      "width": 1280,
+      "height": 800,
+      "clientWidth": 1280,
+      "clientHeight": 800
+    },
+    "body": ""
+  },
+  "thextech-editor-new-world-filled": {
+    "status": "",
+    "canvas": {
+      "width": 1280,
+      "height": 800,
+      "clientWidth": 1280,
+      "clientHeight": 800
+    },
+    "body": ""
+  },
+  "thextech-editor-created": {
+    "status": "",
+    "canvas": {
+      "width": 1280,
+      "height": 800,
+      "clientWidth": 1280,
+      "clientHeight": 800
+    },
+    "body": ""
+  },
+  "serverLog": "127.0.0.1 - - [29/Dec/2026 10:40:15] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:40:15] \"GET /smbx.js HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:40:15] \"GET /smbx.data HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:40:15] \"GET /sw.js HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:40:15] \"GET /smbx.wasm HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:41:10] \"GET /smbx.data HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:41:10] \"GET /smbx.wasm HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:41:10] \"GET /sw.js HTTP/1.1\" 304 -\n"
 }
