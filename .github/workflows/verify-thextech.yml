@@ -2,6 +2,9 @@ name: Verify TheXTech local launcher
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - arena/a7db0fd6-game-center
 
 permissions:
   contents: read
