@@ -1,4 +1,4 @@
-name: Fetch TheXTech web runtime for local inspection
+name: Inspect official TheXTech web runtime
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 jobs:
-  fetch:
+  browser-test:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the session branch
@@ -15,16 +15,72 @@ jobs:
         with:
           ref: arena/a7db0fd6-game-center
           fetch-depth: 0
-      - name: Download official SMBX WebAssembly release
+      - name: Install Playwright and Chromium
         run: |
-          curl -fL --retry 3 \
-            https://github.com/TheXTech/TheXTech/releases/download/v1.7.4.3/super-mario-bros-x-thextech-v1.7.4.3-web.tar.gz \
-            -o runtime.tar.gz
-          tar -tzf runtime.tar.gz | head -80
-      - name: Save archive on the session branch
+          rm -rf /tmp/browser-test
+          npm install --prefix /tmp/browser-test playwright@1.66.1 --no-audit --no-fund
+          node /tmp/browser-test/node_modules/playwright/cli.js install chromium
+      - name: Extract and serve the official package
         run: |
+          rm -rf /tmp/thextech-web
+          tar -xzf runtime.tar.gz -C /tmp
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory /tmp/thextech-web/thextech-super-mario-bros-x >/tmp/thextech-server.log 2>&1 &
+          echo $! >/tmp/thextech-server.pid
+      - name: Run browser smoke test
+        run: |
+          cat >/tmp/browser-test/test.cjs <<'JS'
+          const { chromium } = require('playwright');
+          const fs = require('fs');
+          (async () => {
+            const report = { url: 'http://127.0.0.1:8080/', console: [], errors: [], requestsFailed: [], screenshots: [] };
+            const browser = await chromium.launch({headless: true, args: ['--no-sandbox', '--enable-unsafe-swiftshader']});
+            const page = await browser.newPage({viewport: {width: 1280, height: 800}});
+            page.on('console', msg => report.console.push({type: msg.type(), text: msg.text()}));
+            page.on('pageerror', error => report.errors.push(String(error)));
+            page.on('requestfailed', request => report.requestsFailed.push({url: request.url(), error: request.failure()?.errorText}));
+            try {
+              await page.goto(report.url, {waitUntil: 'domcontentloaded', timeout: 120000});
+              await page.waitForTimeout(20000);
+              const snap = async (name) => {
+                const path = `/tmp/${name}.png`;
+                await page.screenshot({path, fullPage: true});
+                report.screenshots.push({name, path});
+                report[name] = {
+                  status: await page.locator('#status').textContent().catch(() => null),
+                  canvas: await page.locator('canvas').evaluate(el => ({width: el.width, height: el.height, clientWidth: el.clientWidth, clientHeight: el.clientHeight})).catch(() => null),
+                  body: (await page.locator('body').innerText().catch(() => '')).slice(0, 2000)
+                };
+              };
+              await snap('thextech-initial');
+              await page.keyboard.press('Enter');
+              await page.waitForTimeout(3000);
+              await snap('thextech-after-enter');
+              await page.keyboard.press('ArrowDown');
+              await page.keyboard.press('Enter');
+              await page.waitForTimeout(4000);
+              await snap('thextech-after-down-enter');
+              await page.keyboard.press('Enter');
+              await page.waitForTimeout(5000);
+              await snap('thextech-after-second-enter');
+            } catch (error) {
+              report.fatal = String(error && error.stack || error);
+            } finally {
+              report.serverLog = fs.existsSync('/tmp/thextech-server.log') ? fs.readFileSync('/tmp/thextech-server.log', 'utf8').slice(-10000) : null;
+              fs.writeFileSync('/tmp/thextech-browser-report.json', JSON.stringify(report, null, 2));
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exit(1); });
+          JS
+          node /tmp/browser-test/test.cjs
+      - name: Save temporary test report and screenshots on the session branch
+        run: |
+          cp /tmp/thextech-browser-report.json thextech-browser-report.json
+          cp /tmp/thextech-initial.png thextech-initial.png
+          cp /tmp/thextech-after-enter.png thextech-after-enter.png
+          cp /tmp/thextech-after-down-enter.png thextech-after-down-enter.png
+          cp /tmp/thextech-after-second-enter.png thextech-after-second-enter.png
           git config user.name 'arena-bot'
           git config user.email 'arena-bot@users.noreply.github.com'
-          git add runtime.tar.gz
-          git commit -m 'Fetch temporary TheXTech web runtime archive'
+          git add thextech-browser-report.json thextech-initial.png thextech-after-enter.png thextech-after-down-enter.png thextech-after-second-enter.png
+          git commit -m 'Record temporary TheXTech browser test' || true
           git push origin HEAD:arena/a7db0fd6-game-center
