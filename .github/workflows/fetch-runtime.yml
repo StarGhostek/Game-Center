@@ -23,7 +23,8 @@ jobs:
       - name: Extract and serve the official package
         run: |
           rm -rf /tmp/thextech-web
-          tar -xzf runtime.tar.gz -C /tmp
+          mkdir -p /tmp/thextech-web
+          tar -xzf runtime.tar.gz -C /tmp/thextech-web
           python3 -m http.server 8080 --bind 127.0.0.1 --directory /tmp/thextech-web/thextech-super-mario-bros-x >/tmp/thextech-server.log 2>&1 &
           echo $! >/tmp/thextech-server.pid
       - name: Run browser smoke test
