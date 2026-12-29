@@ -1,0 +1,50 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "console": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+    }
+  ],
+  "errors": [],
+  "requestsFailed": [],
+  "screenshots": [
+    {
+      "name": "thextech-initial",
+      "path": "/tmp/thextech-initial.png"
+    },
+    {
+      "name": "thextech-after-enter",
+      "path": "/tmp/thextech-after-enter.png"
+    },
+    {
+      "name": "thextech-after-down-enter",
+      "path": "/tmp/thextech-after-down-enter.png"
+    },
+    {
+      "name": "thextech-after-second-enter",
+      "path": "/tmp/thextech-after-second-enter.png"
+    }
+  ],
+  "thextech-initial": {
+    "status": null,
+    "canvas": null,
+    "body": "Error response\n\nError code: 404\n\nMessage: File not found.\n\nError code explanation: 404 - Nothing matches the given URI."
+  },
+  "thextech-after-enter": {
+    "status": null,
+    "canvas": null,
+    "body": "Error response\n\nError code: 404\n\nMessage: File not found.\n\nError code explanation: 404 - Nothing matches the given URI."
+  },
+  "thextech-after-down-enter": {
+    "status": null,
+    "canvas": null,
+    "body": "Error response\n\nError code: 404\n\nMessage: File not found.\n\nError code explanation: 404 - Nothing matches the given URI."
+  },
+  "thextech-after-second-enter": {
+    "status": null,
+    "canvas": null,
+    "body": "Error response\n\nError code: 404\n\nMessage: File not found.\n\nError code explanation: 404 - Nothing matches the given URI."
+  },
+  "serverLog": "127.0.0.1 - - [29/Dec/2026 10:23:12] code 404, message File not found\n127.0.0.1 - - [29/Dec/2026 10:23:12] \"GET / HTTP/1.1\" 404 -\n"
+}
