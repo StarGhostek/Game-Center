@@ -1,0 +1,9 @@
+{
+  "name": "stararena-game-center",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:episode": "node tests/episode-integration.js"
+  }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Center — The Invasion 2 · SMBX2 foundation</title>
+  <meta name="description" content="Structural SMBX64 world and level preview for The Invasion 2. Parser and original-asset foundation, not full SMBX2 gameplay.">
+  <link rel="stylesheet" href="assets/game-center.css">
+</head>
+<body>
+  <header class="gc-header">
+    <a class="gc-brand" href="index.html"><span>⭐</span> STAR<em>ARENA</em></a>
+    <nav aria-label="Nawigacja Game Center">
+      <a href="index.html">Start</a>
+      <a href="hub.html">Pajek Gamer</a>
+      <a class="active" href="game-center.html" aria-current="page">Game Center</a>
+    </nav>
+  </header>
+
+  <main class="gc-main">
+    <section class="gc-hero">
+      <p class="eyebrow">SMBX2 · STRUCTURAL PREVIEW</p>
+      <h1>THE INVASION <span>2</span></h1>
+      <p>Przeglądarkowy fundament dla oryginalnego epizodu: parser SMBX64, manifest zasobów i modularny renderer. To nie jest pełna implementacja SMBX2 ani obsługa Lua/LunaLua.</p>
+      <div class="badges"><span>73 poziomy w manifeście</span><span>SMBX64 LVL/WLD</span><span>Bez wykonywania skryptów</span></div>
+    </section>
+
+    <section class="gc-panel gc-controls" aria-labelledby="load-title">
+      <div>
+        <h2 id="load-title">Wczytaj dane</h2>
+        <p>Bundled demo używa małych lokalnych fixture’ów. Własne pliki są czytane wyłącznie w przeglądarce.</p>
+      </div>
+      <div class="gc-load-grid">
+        <label>Świat (WLD)<input id="world-input" type="file" accept=".wld,text/plain"></label>
+        <label>Poziomy (LVL)<input id="level-input" type="file" accept=".lvl,text/plain" multiple></label>
+        <button id="import-button" class="gc-button secondary" type="button">Importuj wybrane pliki</button>
+        <button id="demo-button" class="gc-button" type="button">Wczytaj bundled demo</button>
+      </div>
+      <p id="status" class="gc-status" role="status" aria-live="polite">Ładowanie demo…</p>
+    </section>
+
+    <section class="gc-stats" aria-label="Podsumowanie">
+      <div><strong id="stat-world">—</strong><span>świat</span></div>
+      <div><strong id="stat-levels">—</strong><span>poziomy</span></div>
+      <div><strong id="stat-blocks">—</strong><span>bloki</span></div>
+      <div><strong id="stat-assets">—</strong><span>zasoby lokalne</span></div>
+    </section>
+
+    <div class="gc-tabs" role="tablist" aria-label="Widoki">
+      <button role="tab" aria-selected="true" data-view="world">Mapa świata</button>
+      <button role="tab" aria-selected="false" data-view="level">Podgląd poziomu</button>
+      <button role="tab" aria-selected="false" data-view="assets">Zasoby i ograniczenia</button>
+    </div>
+
+    <section id="view-world" class="gc-panel gc-view" role="tabpanel">
+      <div class="gc-view-heading"><div><h2>Struktura świata</h2><p id="world-subtitle">Kolorowe prostokąty są placeholderami; nie są to jeszcze pełne tile’e mapy.</p></div><span id="world-format" class="gc-chip">—</span></div>
+      <canvas id="world-canvas" width="960" height="540" aria-label="Strukturalny podgląd mapy świata"></canvas>
+      <div id="world-details" class="gc-details"></div>
+    </section>
+
+    <section id="view-level" class="gc-panel gc-view" role="tabpanel" hidden>
+      <div class="gc-view-heading"><div><h2>Struktura poziomu</h2><p id="level-subtitle">Wybierz poziom. Renderer nie symuluje fizyki ani zachowania NPC.</p></div><div class="gc-selectors"><select id="level-select" aria-label="Wybierz poziom"></select><select id="section-select" aria-label="Wybierz sekcję"></select></div></div>
+      <canvas id="level-canvas" width="960" height="540" aria-label="Strukturalny podgląd poziomu SMBX64"></canvas>
+      <div id="level-details" class="gc-details"></div>
+    </section>
+
+    <section id="view-assets" class="gc-panel gc-view" role="tabpanel" hidden>
+      <div class="gc-view-heading"><div><h2>Manifest i dostępność zasobów</h2><p>Lokalny plik ma pierwszeństwo przed globalną biblioteką. Brak pliku nie jest ukrywany.</p></div><span class="gc-chip">SMBX2 / SMBX64</span></div>
+      <div id="asset-report" class="gc-asset-report"></div>
+      <div class="gc-limitations">
+        <h3>Co już działa</h3>
+        <ul><li>Strukturalny odczyt LVL/WLD, w tym woda, warstwy, zdarzenia i końcowe rekordy.</li><li>Manifest ID i reguła override: poziom → globalna biblioteka.</li><li>Podgląd Canvas z placeholderami dla brakujących grafik.</li></ul>
+        <h3>Czego jeszcze nie ma</h3>
+        <ul><li>Pełnej zgodności rozgrywki, fizyki, NPC, Lua/LunaLua i skryptów epizodu.</li><li>Edytorów, zapisu/exportu/importu projektu oraz pełnego launchera.</li><li>Odtwarzania plików .spc/.nsf; część muzyki wymaga konwersji.</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gc-footer">StarArena · Game Center · parser i fundament zasobów SMBX2<br><a href="README.md">Dokumentacja projektu</a></footer>
+  <script type="module" src="assets/game-center.js"></script>
+</body>
+</html>
