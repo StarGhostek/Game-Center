@@ -32,3 +32,5 @@ node scripts/build-manifest.js
 ```
 
 The manifest generator recursively indexes the local cache and writes `smbx/data/episode-manifest.json` by default. The preview is served as static files from the repository root; no backend or script execution is required.
+
+For the official TheXTech WASM compatibility preview, see [../THEXTECH.md](../THEXTECH.md). The local launcher can preload original SMBX64 episode files; it does not make the structural Canvas preview a gameplay engine or clear asset redistribution rights.
