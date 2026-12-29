@@ -4,21 +4,27 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
+      - name: Check out the session branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/a7db0fd6-game-center
+          fetch-depth: 0
       - name: Download official SMBX WebAssembly release
         run: |
           curl -fL --retry 3 \
             https://github.com/TheXTech/TheXTech/releases/download/v1.7.4.3/super-mario-bros-x-thextech-v1.7.4.3-web.tar.gz \
             -o runtime.tar.gz
           tar -tzf runtime.tar.gz | head -80
-      - name: Upload runtime archive
-        uses: actions/upload-artifact@v4
-        with:
-          name: thextech-smbx-web-v1.7.4.3
-          path: runtime.tar.gz
-          retention-days: 2
+      - name: Save archive on the session branch
+        run: |
+          git config user.name 'arena-bot'
+          git config user.email 'arena-bot@users.noreply.github.com'
+          git add runtime.tar.gz
+          git commit -m 'Fetch temporary TheXTech web runtime archive'
+          git push origin HEAD:arena/a7db0fd6-game-center
