@@ -28,8 +28,11 @@ test('TheXTech launcher maps episode files and serves the direct-launch bootstra
   const game = await (await fetch(`${base}/game?mode=play`)).text();
   assert.match(game, /launcher-bootstrap\.js/);
   const bootstrap = await (await fetch(`${base}/launcher-bootstrap.js`)).text();
-  assert.match(bootstrap, /Module\.FS_preloadFile/);
+  assert.match(bootstrap, /FS_createDataFile/);
+  assert.match(bootstrap, /addRunDependency\('local-episode-files'\)/);
+  assert.match(bootstrap, /packagedDataReady/);
   assert.match(bootstrap, /level0\.lvl/);
+  assert.doesNotMatch(bootstrap, /FS_preloadFile\(/);
   assert.equal(await (await fetch(`${base}/episode/level0.lvl`)).text(), '64\n');
   assert.equal((await fetch(`${base}/episode/not-present.lvl`)).status, 404);
 });

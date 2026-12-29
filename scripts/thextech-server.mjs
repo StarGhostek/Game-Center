@@ -100,22 +100,55 @@ function bootstrapSource(manifest) {
   if (params.get('sound') === '0') args.push('--no-sound');
   Module.arguments = args;
   if (config.files.length) {
+    // This callback is registered before smbx.js evaluates its embedded data
+    // loader. Install the readiness hook first, then let that loader create the
+    // packaged filesystem. Loading episode files concurrently with it causes
+    // duplicate FS nodes and leaves Emscripten's dependency count stuck.
     Module.preRun.push(() => {
-      for (const directory of config.directories) {
-        const parts = directory.split('/');
-        let parent = '';
-        for (const part of parts) {
-          try { Module.FS_createPath(parent || '/', part, true, true); } catch (_) { /* already present */ }
-          parent += '/' + part;
+      const removeRunDependency = Module.removeRunDependency;
+      let markPackagedDataReady;
+      const packagedDataReady = new Promise((resolve) => { markPackagedDataReady = resolve; });
+      Module.removeRunDependency = (id) => {
+        const result = removeRunDependency(id);
+        if (String(id).endsWith('/smbx.data')) markPackagedDataReady();
+        return result;
+      };
+      Module.episodeLoad = { status: 'waiting-for-packaged-data', files: config.files.length };
+      Module.addRunDependency('local-episode-files');
+      packagedDataReady.then(async () => {
+        try {
+          for (const directory of config.directories) {
+            const parts = directory.split('/');
+            let parent = '';
+            for (const part of parts) {
+              try { Module.FS_createPath(parent || '/', part, true, true); } catch (_) { /* already present */ }
+              parent += '/' + part;
+            }
+          }
+          for (const file of config.files) {
+            const response = await fetch(file.url, { cache: 'no-store' });
+            if (!response.ok) throw new Error(response.status + ': ' + file.url);
+            const bytes = new Uint8Array(await response.arrayBuffer());
+            const slash = file.virtual.lastIndexOf('/');
+            const parent = file.virtual.slice(0, slash) || '/';
+            const name = file.virtual.slice(slash + 1);
+            // The packaged episode is a fallback, not a reason to fail when
+            // an original SMBX64 file deliberately replaces the same path.
+            try { Module.FS_unlink(file.virtual); } catch (_) { /* not packaged */ }
+            Module.FS_createDataFile(parent, name, bytes, true, true, true);
+          }
+          Module.episodeLoad = { status: 'loaded', files: config.files.length };
+        } catch (error) {
+          Module.episodeLoad = { status: 'error', error: String(error.stack || error), files: config.files.length };
+          console.error('Could not preload episode files', error);
+        } finally {
+          Module.removeRunDependency('local-episode-files');
         }
-      }
-      for (const file of config.files) {
-        const slash = file.virtual.lastIndexOf('/');
-        const parent = file.virtual.slice(0, slash) || '/';
-        const name = file.virtual.slice(slash + 1);
-        Promise.resolve(Module.FS_preloadFile(parent, name, file.url, true, true, false, true))
-          .catch((error) => console.error('Could not preload episode file ' + file.virtual, error));
-      }
+      }).catch((error) => {
+        Module.episodeLoad = { status: 'error', error: String(error.stack || error), files: config.files.length };
+        console.error('Could not preload episode files', error);
+        Module.removeRunDependency('local-episode-files');
+      });
     });
   }
 })();`;
