@@ -43,6 +43,15 @@ jobs:
           git clone --depth 1 https://github.com/Emral/Moondust-Project-SMBX2.git /tmp/moondust
           git -C /tmp/moondust submodule update --init --recursive --depth 1
           git clone --depth 1 https://github.com/WohlSoft/SMBX-64-Compatibility.git /tmp/smbx64
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('/tmp/moondust/_common/library_libpng.cmake')
+          s = p.read_text()
+          old = '"-DZLIB_INCLUDE_DIR=${DEPENDENCIES_INSTALL_DIR}/include"'
+          assert old in s
+          s = s.replace(old, old + '\n            "-DZLIB_INCLUDE_DIRS=${DEPENDENCIES_INSTALL_DIR}/include"')
+          p.write_text(s)
+          PY
           mkdir -p /tmp/smbx2-diagnostic/worlds/diagnostic
           cp recon-inputs/level0.lvl /tmp/smbx2-diagnostic/worlds/diagnostic/level0.lvl
           cp recon-inputs/world.wld /tmp/smbx2-diagnostic/worlds/diagnostic/world.wld
