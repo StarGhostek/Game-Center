@@ -10,10 +10,15 @@ permissions:
   contents: read
   issues: write
   pull-requests: write
+  pages: write
+  id-token: write
 
 jobs:
   toolchain:
     runs-on: ubuntu-22.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out diagnostic inputs
         uses: actions/checkout@v4
@@ -28,14 +33,6 @@ jobs:
           source /tmp/emsdk/emsdk_env.sh
           emcc --version
           du -sh /tmp/emsdk
-          tar -czf /tmp/emsdk-toolchain.tar.gz -C /tmp emsdk
-      - name: Save diagnostic toolchain
-        uses: actions/upload-artifact@v4
-        with:
-          name: emsdk-3.1.45-toolchain
-          path: /tmp/emsdk-toolchain.tar.gz
-          retention-days: 1
-          if-no-files-found: error
       - name: Fetch engine and configuration sources
         run: |
           set -euxo pipefail
@@ -80,7 +77,21 @@ jobs:
           exec > >(tee /tmp/recon-build.log) 2>&1
           source /tmp/emsdk/emsdk_env.sh
           cmake --build /tmp/moondust-wasm --target pge_engine -j2
-          find /tmp/moondust-wasm -maxdepth 3 -type f -exec ls -lh {} \;
+          mkdir -p browser-build
+          cp -a /tmp/moondust-wasm/bin/. browser-build/
+          find /tmp/moondust-wasm -maxdepth 2 -type f -name '*.data' -exec cp -t browser-build {} +
+          find browser-build -maxdepth 1 -type f -exec ls -lh {} \;
+      - name: Configure diagnostic Pages site
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload diagnostic Pages site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - name: Deploy diagnostic Pages site
+        id: deployment
+        uses: actions/deploy-pages@v4
       - name: Report diagnostic build failure
         if: failure()
         uses: actions/github-script@v7
