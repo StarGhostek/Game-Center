@@ -53,6 +53,9 @@ jobs:
                 };
               };
               await snap('thextech-initial');
+              await page.mouse.click(640, 400);
+              await page.waitForTimeout(6000);
+              await snap('thextech-after-click');
               await page.keyboard.press('Enter');
               await page.waitForTimeout(3000);
               await snap('thextech-after-enter');
@@ -77,11 +80,12 @@ jobs:
         run: |
           cp /tmp/thextech-browser-report.json thextech-browser-report.json
           cp /tmp/thextech-initial.png thextech-initial.png
+          cp /tmp/thextech-after-click.png thextech-after-click.png
           cp /tmp/thextech-after-enter.png thextech-after-enter.png
           cp /tmp/thextech-after-down-enter.png thextech-after-down-enter.png
           cp /tmp/thextech-after-second-enter.png thextech-after-second-enter.png
           git config user.name 'arena-bot'
           git config user.email 'arena-bot@users.noreply.github.com'
-          git add thextech-browser-report.json thextech-initial.png thextech-after-enter.png thextech-after-down-enter.png thextech-after-second-enter.png
+          git add thextech-browser-report.json thextech-initial.png thextech-after-click.png thextech-after-enter.png thextech-after-down-enter.png thextech-after-second-enter.png
           git commit -m 'Record temporary TheXTech browser test' || true
           git push origin HEAD:arena/a7db0fd6-game-center
