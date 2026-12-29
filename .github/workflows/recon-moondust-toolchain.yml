@@ -10,14 +10,10 @@ permissions:
   contents: read
   issues: write
   pull-requests: write
-  pages: write
-  id-token: write
 
 jobs:
   toolchain:
     runs-on: ubuntu-22.04
-    environment:
-      name: github-pages
     steps:
       - name: Check out diagnostic inputs
         uses: actions/checkout@v4
@@ -80,26 +76,48 @@ jobs:
           cp -a /tmp/moondust-wasm/bin/. browser-build/
           find /tmp/moondust-wasm -maxdepth 2 -type f -name '*.data' -exec cp -t browser-build {} +
           find browser-build -maxdepth 1 -type f -exec ls -lh {} \;
-      - name: Configure diagnostic Pages site
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload diagnostic Pages site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-      - name: Deploy diagnostic Pages site
-        id: deployment
-        uses: actions/deploy-pages@v4
-      - name: Report diagnostic build failure
-        if: failure()
+      - name: Smoke-test diagnostic engine in Chromium
+        run: |
+          set -euxo pipefail
+          exec > >(tee /tmp/recon-smoke.log) 2>&1
+          npm install --prefix /tmp/pw playwright@1.48.2 --no-audit --no-fund
+          /tmp/pw/node_modules/.bin/playwright install chromium
+          entry=$(find browser-build -name 'pge_engine.html' -print -quit)
+          test -n "$entry"
+          serve_dir=$(dirname "$entry")
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory "$serve_dir" >/tmp/recon-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          sleep 2
+          NODE_PATH=/tmp/pw/node_modules node - <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless: true, args: ['--no-sandbox']});
+            const page = await browser.newPage({viewport: {width: 1280, height: 720}});
+            const messages = [];
+            page.on('console', msg => messages.push(`console ${msg.type()}: ${msg.text()}`));
+            page.on('pageerror', err => messages.push(`pageerror: ${err.message}`));
+            await page.goto('http://127.0.0.1:8080/pge_engine.html', {waitUntil: 'load', timeout: 60000});
+            await page.waitForTimeout(30000);
+            const info = await page.evaluate(() => ({
+              title: document.title,
+              body: document.body.innerText.slice(0, 2000),
+              canvases: [...document.querySelectorAll('canvas')].map(c => ({width: c.width, height: c.height}))
+            }));
+            console.log(JSON.stringify({info, messages}, null, 2));
+            await page.screenshot({path: '/tmp/moondust-smoke.png'});
+            await browser.close();
+          })().catch(err => { console.error(err); process.exit(1); });
+          JS
+      - name: Report diagnostic results
+        if: always()
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
             const nl = String.fromCharCode(10);
-            let report = 'Diagnostic Moondust Emscripten build failed. This is not gameplay acceptance evidence.' + nl + nl;
-            for (const name of ['fetch', 'configure', 'build']) {
+            let report = 'Diagnostic Moondust Emscripten run finished. These logs are not gameplay acceptance evidence.' + nl + nl;
+            for (const name of ['fetch', 'configure', 'build', 'smoke']) {
               const path = `/tmp/recon-${name}.log`;
               if (fs.existsSync(path)) {
                 const lines = fs.readFileSync(path, 'utf8').split(nl);
