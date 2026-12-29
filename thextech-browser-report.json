@@ -3,7 +3,7 @@
   "console": [
     {
       "type": "info",
-      "text": "TheXTech service worker update to wohlsoft-smbx-thextech-stable-1.3.7.x-8aac0d6 initialized: starting download. (Tue Dec 29 2026 10:32:05 GMT+0000 (Coordinated Universal Time))"
+      "text": "TheXTech service worker update to wohlsoft-smbx-thextech-stable-1.3.7.x-8aac0d6 initialized: starting download. (Tue Dec 29 2026 10:33:45 GMT+0000 (Coordinated Universal Time))"
     },
     {
       "type": "log",
@@ -19,19 +19,19 @@
     },
     {
       "type": "warning",
-      "text": "[.WebGL-0x31ac00321c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      "text": "[.WebGL-0x4c400321000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
     },
     {
       "type": "warning",
-      "text": "[.WebGL-0x31ac00321c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      "text": "[.WebGL-0x4c400321000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
     },
     {
       "type": "warning",
-      "text": "[.WebGL-0x31ac00321c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      "text": "[.WebGL-0x4c400321000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
     },
     {
       "type": "warning",
-      "text": "[.WebGL-0x31ac00321c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      "text": "[.WebGL-0x4c400321000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
     },
     {
       "type": "warning",
@@ -50,16 +50,16 @@
       "path": "/tmp/thextech-after-click.png"
     },
     {
-      "name": "thextech-after-enter",
-      "path": "/tmp/thextech-after-enter.png"
+      "name": "thextech-episode-list",
+      "path": "/tmp/thextech-episode-list.png"
     },
     {
-      "name": "thextech-after-down-enter",
-      "path": "/tmp/thextech-after-down-enter.png"
+      "name": "thextech-episode-down",
+      "path": "/tmp/thextech-episode-down.png"
     },
     {
-      "name": "thextech-after-second-enter",
-      "path": "/tmp/thextech-after-second-enter.png"
+      "name": "thextech-episode-selected",
+      "path": "/tmp/thextech-episode-selected.png"
     }
   ],
   "thextech-initial": {
@@ -82,7 +82,7 @@
     },
     "body": ""
   },
-  "thextech-after-enter": {
+  "thextech-episode-list": {
     "status": "",
     "canvas": {
       "width": 1280,
@@ -92,7 +92,7 @@
     },
     "body": ""
   },
-  "thextech-after-down-enter": {
+  "thextech-episode-down": {
     "status": "",
     "canvas": {
       "width": 1280,
@@ -102,7 +102,7 @@
     },
     "body": ""
   },
-  "thextech-after-second-enter": {
+  "thextech-episode-selected": {
     "status": "",
     "canvas": {
       "width": 1280,
@@ -112,5 +112,5 @@
     },
     "body": ""
   },
-  "serverLog": "127.0.0.1 - - [29/Dec/2026 10:32:05] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:32:05] \"GET /smbx.js HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:32:05] \"GET /smbx.data HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:32:05] \"GET /smbx.wasm HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:32:05] \"GET /sw.js HTTP/1.1\" 200 -\n"
+  "serverLog": "127.0.0.1 - - [29/Dec/2026 10:33:45] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:33:45] \"GET /smbx.js HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:33:45] \"GET /smbx.data HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:33:45] \"GET /smbx.wasm HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Dec/2026 10:33:45] \"GET /sw.js HTTP/1.1\" 200 -\n"
 }
