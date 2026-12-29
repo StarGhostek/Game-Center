@@ -44,7 +44,13 @@ The official package's `the invasion 2` LVLX data is **not byte- or content-equi
 
 - The official engine is an SMBX 1.3/LVLX runtime. SMBX2 and LunaLua compatibility is not established by this launcher.
 - A complete Drive episode, all assets, and all scripts still need to be supplied and verified.
-- Browser PLAY and editor content-save acceptance require the browser smoke test; a canvas screenshot alone is not proof of saving.
+- Browser PLAY and world acceptance remain unverified; screenshots and structural tests are not gameplay acceptance.
+- The 2026-12-29 filesystem probe observed an in-session editor write (`level0.lvl`: 35156 → 35495 bytes), but reloading restored the original 35156-byte file. Persistent editor saving is therefore **not** accepted. The launcher preloads `/worlds/the invasion 2` into MEMFS; the official engine's IDBFS mounts are `/settings` and `/user`.
+- Export behavior remains unverified; no browser download/export path was established.
 - The package license restricts use/redistribution of its GFX, Music, and SFX. Engine GPL licensing does not clear those assets. Do not publish this launcher or the episode/assets without explicit redistribution clearance.
+
+## 2026-12-29 diagnostic snapshot
+
+Read-only Drive metadata queries found all 74 non-empty music source filenames and all 91 sound source filenames in their known Drive folders. The current local cache has 252 files and no audio files, while the checked-in manifest lists 264 local paths and stale audio-local flags. These are different inventories: remote presence does not make an asset available locally or establish redistribution rights. See `thextech-direct-evidence/drive-reconciliation.json` and `thextech-direct-evidence/save-reload-report.json` for the bounded checks and their limitations.
 
 Run the self-contained checks with `npm test`. The optional browser smoke script is `scripts/thextech-browser-smoke.cjs` and requires Playwright.
