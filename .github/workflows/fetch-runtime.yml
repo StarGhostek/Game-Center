@@ -97,6 +97,15 @@ jobs:
               await press('Enter');
               await page.waitForTimeout(8000);
               await snap('thextech-editor-open');
+              await press('Enter');
+              await page.waitForTimeout(1500);
+              await snap('thextech-editor-new-world-prompt');
+              await page.keyboard.type('Arena Test', {delay: 100});
+              await page.waitForTimeout(1000);
+              await snap('thextech-editor-new-world-filled');
+              await press('Enter');
+              await page.waitForTimeout(8000);
+              await snap('thextech-editor-created');
             } catch (error) {
               report.fatal = String(error && error.stack || error);
             } finally {
@@ -119,8 +128,11 @@ jobs:
           cp /tmp/thextech-invasion-moved.png thextech-invasion-moved.png
           cp /tmp/thextech-editor-menu.png thextech-editor-menu.png
           cp /tmp/thextech-editor-open.png thextech-editor-open.png
+          cp /tmp/thextech-editor-new-world-prompt.png thextech-editor-new-world-prompt.png
+          cp /tmp/thextech-editor-new-world-filled.png thextech-editor-new-world-filled.png
+          cp /tmp/thextech-editor-created.png thextech-editor-created.png
           git config user.name 'arena-bot'
           git config user.email 'arena-bot@users.noreply.github.com'
-          git add thextech-browser-report.json thextech-initial.png thextech-after-click.png thextech-episode-list.png thextech-invasion-save.png thextech-invasion-world.png thextech-invasion-level.png thextech-invasion-moved.png thextech-editor-menu.png thextech-editor-open.png
+          git add thextech-browser-report.json thextech-initial.png thextech-after-click.png thextech-episode-list.png thextech-invasion-save.png thextech-invasion-world.png thextech-invasion-level.png thextech-invasion-moved.png thextech-editor-menu.png thextech-editor-open.png thextech-editor-new-world-prompt.png thextech-editor-new-world-filled.png thextech-editor-created.png
           git commit -m 'Record temporary TheXTech browser test' || true
           git push origin HEAD:arena/a7db0fd6-game-center
