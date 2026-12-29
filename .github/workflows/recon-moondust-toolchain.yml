@@ -6,6 +6,11 @@ on:
     paths:
       - .github/workflows/recon-moondust-toolchain.yml
 
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
 jobs:
   toolchain:
     runs-on: ubuntu-22.04
@@ -34,6 +39,7 @@ jobs:
       - name: Fetch engine and configuration sources
         run: |
           set -euxo pipefail
+          exec > >(tee /tmp/recon-fetch.log) 2>&1
           git clone --depth 1 https://github.com/Emral/Moondust-Project-SMBX2.git /tmp/moondust
           git -C /tmp/moondust submodule update --init --recursive --depth 1
           git clone --depth 1 https://github.com/WohlSoft/SMBX-64-Compatibility.git /tmp/smbx64
@@ -43,6 +49,7 @@ jobs:
       - name: Configure Emscripten engine build
         run: |
           set -euxo pipefail
+          exec > >(tee /tmp/recon-configure.log) 2>&1
           python3 -m pip install --user cmake==3.31.10
           source /tmp/emsdk/emsdk_env.sh
           export PATH="$HOME/.local/bin:$PATH"
@@ -61,6 +68,28 @@ jobs:
       - name: Build Emscripten engine
         run: |
           set -euxo pipefail
+          exec > >(tee /tmp/recon-build.log) 2>&1
           source /tmp/emsdk/emsdk_env.sh
           cmake --build /tmp/moondust-wasm --target pge_engine -j2
-          find /tmp/moondust-wasm -maxdepth 3 -type f \( -name '*.html' -o -name '*.js' -o -name '*.wasm' -o -name '*.data' \) -printf '%p %s bytes\\n'
+          find /tmp/moondust-wasm -maxdepth 3 -type f -exec ls -lh {} \;
+      - name: Report diagnostic build failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const nl = String.fromCharCode(10);
+            let report = 'Diagnostic Moondust Emscripten build failed. This is not gameplay acceptance evidence.' + nl + nl;
+            for (const name of ['fetch', 'configure', 'build']) {
+              const path = `/tmp/recon-${name}.log`;
+              if (fs.existsSync(path)) {
+                const lines = fs.readFileSync(path, 'utf8').split(nl);
+                report += nl + '### ' + name + nl + nl + '```text' + nl + lines.slice(-180).join(nl) + nl + '```' + nl + nl;
+              }
+            }
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: 28,
+              body: report.slice(-60000)
+            });
