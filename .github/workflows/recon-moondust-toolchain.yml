@@ -43,6 +43,22 @@ jobs:
           assert old in s
           s = s.replace(old, old + '\n            "-DZLIB_INCLUDE_DIRS=${DEPENDENCIES_INSTALL_DIR}/include"')
           p.write_text(s)
+
+          # Moondust's EM_ASM callbacks must use the exported Module.ccall bridge.
+          # TheXTech's Emscripten build uses the same bridge and linker setting.
+          p = Path('/tmp/moondust/Engine/common_features/app_path.cpp')
+          s = p.read_text()
+          old = "ccall('unlockLoadingCustomState', 'v')"
+          assert s.count(old) == 2
+          p.write_text(s.replace(old, "Module.ccall('unlockLoadingCustomState', 'v')"))
+
+          p = Path('/tmp/moondust/Engine/CMakeLists.txt')
+          lines = p.read_text().splitlines()
+          index = next(i for i, line in enumerate(lines)
+                       if 'EXPORTED_FUNCTIONS' in line and '_unlockLoadingCustomState' in line)
+          lines.insert(index + 1,
+                       '    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s EXPORTED_RUNTIME_METHODS=ccall")')
+          p.write_text('\n'.join(lines) + '\n')
           PY
           mkdir -p /tmp/smbx2-diagnostic/worlds/diagnostic
           cp recon-inputs/level0.lvl /tmp/smbx2-diagnostic/worlds/diagnostic/level0.lvl
@@ -105,6 +121,10 @@ jobs:
               canvases: [...document.querySelectorAll('canvas')].map(c => ({width: c.width, height: c.height}))
             }));
             console.log(JSON.stringify({info, messages}, null, 2));
+            const pageErrors = messages.filter(message => message.startsWith('pageerror:'));
+            if (pageErrors.length) throw new Error(pageErrors.join('\n'));
+            if (info.body.includes('Exception thrown')) throw new Error(info.body);
+            if (!info.canvases.length) throw new Error('No canvas was created');
             await page.screenshot({path: '/tmp/moondust-smoke.png'});
             await browser.close();
           })().catch(err => { console.error(err); process.exit(1); });
