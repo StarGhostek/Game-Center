@@ -1,0 +1,95 @@
+{
+  "runtime": {
+    "directory": "/tmp/thextech-web/thextech-super-mario-bros-x",
+    "entries": 5359,
+    "bytes": 53732955
+  },
+  "episode": {
+    "root": "/worlds/the invasion 2/",
+    "files": 1795,
+    "levels": 73,
+    "worlds": 1,
+    "totals": {
+      "blocks": 129771,
+      "bgos": 38955,
+      "npcs": 10018,
+      "warps": 266,
+      "water": 548,
+      "layers": 368,
+      "events": 452
+    },
+    "parseErrors": []
+  },
+  "world": {
+    "title": "The Invasion 2",
+    "introLevel": "level0.lvlx",
+    "counts": {
+      "levels": 91,
+      "tiles": 8846,
+      "scenery": 1615,
+      "paths": 408,
+      "music": 36
+    }
+  },
+  "manifestComparison": {
+    "mismatches": [
+      {
+        "file": "dungeon1.lvlx",
+        "key": "blocks",
+        "expected": 4415,
+        "actual": 4421
+      },
+      {
+        "file": "level0.lvlx",
+        "key": "blocks",
+        "expected": 222,
+        "actual": 153
+      },
+      {
+        "file": "level0.lvlx",
+        "key": "npcs",
+        "expected": 39,
+        "actual": 5
+      },
+      {
+        "file": "level0.lvlx",
+        "key": "warps",
+        "expected": 4,
+        "actual": 3
+      },
+      {
+        "file": "level15.lvlx",
+        "key": "blocks",
+        "expected": 4824,
+        "actual": 4836
+      },
+      {
+        "file": "level7.lvlx",
+        "key": "blocks",
+        "expected": 1727,
+        "actual": 1728
+      }
+    ],
+    "mismatchCount": 6
+  },
+  "images": {
+    "checked": 4604,
+    "missingCount": 0,
+    "missingByType": {},
+    "missingSamples": []
+  },
+  "audio": {
+    "entries": 178,
+    "placeholders": 1,
+    "missingCount": 0,
+    "missingSamples": []
+  },
+  "scripts": {
+    "standaloneFiles": [],
+    "textReferences": []
+  },
+  "rights": {
+    "clearance": "unresolved",
+    "note": "Package possession and engine GPL licensing do not grant redistribution rights for episode graphics, music, or sound."
+  }
+}
