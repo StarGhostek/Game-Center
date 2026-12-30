@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edytor graficzny — StarArena</title>
+  <meta name="description" content="Profesjonalny edytor graficzny w przeglądarce: warstwy, pędzle, filtry, zaznaczenia, zapis projektów.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+  <link rel="stylesheet" href="assets/game-center.css">
+  <link rel="stylesheet" href="assets/editor/editor.css">
+</head>
+<body>
+  <div class="ed-app" id="edApp" data-theme="dark">
+    <header class="gc-header ed-site-header">
+      <a class="gc-brand" href="index.html"><span>⭐</span> STAR<em>ARENA</em></a>
+      <nav aria-label="Nawigacja StarArena">
+        <a href="index.html">Start</a>
+        <a href="hub.html">Pajek Gamer</a>
+        <a href="game-center.html">Game Center</a>
+        <a class="active" href="editor.html" aria-current="page">🎨 Edytor graficzny</a>
+      </nav>
+    </header>
+
+    <div class="ed-shell">
+      <div class="ed-menubar" id="edMenubar">
+        <div class="ed-menu-list" id="menuList"></div>
+        <div class="ed-menubar-right">
+          <button class="ed-icon-btn" id="btnUndo" title="Cofnij (Ctrl+Z)" aria-label="Cofnij">↶</button>
+          <button class="ed-icon-btn" id="btnRedo" title="Ponów (Ctrl+Y)" aria-label="Ponów">↷</button>
+          <span class="ed-docname" id="docName">Bez nazwy</span>
+          <button class="ed-icon-btn" id="btnTheme" title="Tryb jasny / ciemny" aria-label="Zmień motyw">☀</button>
+          <button class="ed-icon-btn" id="btnFullscreen" title="Pełny ekran" aria-label="Pełny ekran">⛶</button>
+        </div>
+      </div>
+
+      <div class="ed-workspace">
+        <aside class="ed-toolbar" id="toolbar" aria-label="Narzędzia"></aside>
+
+        <div class="ed-center">
+          <div class="ed-options" id="toolOptions" aria-label="Ustawienia narzędzia"></div>
+          <div class="ed-ruler-area" id="rulerArea">
+            <div class="ed-ruler-corner" title="Przeciągnij z linijki, aby dodać prowadnicę">px</div>
+            <canvas class="ed-ruler-h" id="rulerH" title="Przeciągnij, aby dodać prowadnicę pionową"></canvas>
+            <canvas class="ed-ruler-v" id="rulerV" title="Przeciągnij, aby dodać prowadnicę poziomą"></canvas>
+            <div class="ed-viewport" id="viewport">
+              <canvas id="viewCanvas" aria-label="Płótno edytora graficznego"></canvas>
+              <div class="ed-text-editor" id="textEditor" hidden>
+                <div class="ed-text-toolbar">
+                  <select id="textFont" aria-label="Krój pisma">
+                    <option value="Rubik, system-ui, sans-serif">Rubik</option>
+                    <option value="Arial, sans-serif">Arial</option>
+                    <option value="Georgia, serif">Georgia</option>
+                    <option value="Courier New, monospace">Monospace</option>
+                    <option value="Impact, sans-serif">Impact</option>
+                  </select>
+                  <input type="number" id="textSize" min="6" max="400" value="36" aria-label="Rozmiar tekstu">
+                  <button type="button" id="textBold" title="Pogrubienie"><b>B</b></button>
+                  <button type="button" id="textItalic" title="Kursywa"><i>I</i></button>
+                  <select id="textAlign" aria-label="Wyrównanie">
+                    <option value="left">←</option><option value="center">↔</option><option value="right">→</option>
+                  </select>
+                  <button type="button" class="ed-primary-btn" id="textCommit">Zatwierdź</button>
+                  <button type="button" id="textCancel">✕</button>
+                </div>
+                <textarea id="textArea" placeholder="Wpisz tekst…" spellcheck="false"></textarea>
+              </div>
+              <div class="ed-crop-bar" id="cropBar" hidden>
+                <span>Zaznacz obszar przycinania, zatwierdź Enterem</span>
+                <button type="button" class="ed-primary-btn" id="cropConfirm">Przytnij</button>
+                <button type="button" id="cropCancel">Anuluj</button>
+              </div>
+              <div class="ed-drop-hint" id="dropHint" hidden>Upuść obraz lub projekt, aby go otworzyć</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="ed-right" aria-label="Kolory i warstwy">
+          <section class="ed-panel ed-color-panel">
+            <div class="ed-panel-head"><h3>Kolory</h3></div>
+            <div class="ed-color-top">
+              <div class="ed-swatches">
+                <button class="ed-swatch ed-swatch-fg" id="fgSwatch" title="Kolor pierwszoplanowy"></button>
+                <button class="ed-swatch ed-swatch-bg" id="bgSwatch" title="Kolor tła"></button>
+              </div>
+              <div class="ed-color-actions">
+                <button class="ed-icon-btn" id="swapColors" title="Zamień kolory (X)">⇄</button>
+                <button class="ed-icon-btn" id="resetColors" title="Domyślne kolory (D)">↺</button>
+                <button class="ed-icon-btn" id="addFav" title="Dodaj do ulubionych">★</button>
+              </div>
+            </div>
+            <div class="ed-color-visuals">
+              <canvas id="wheelCanvas" width="128" height="128" title="Koło kolorów"></canvas>
+              <canvas id="svCanvas" width="128" height="76" title="Nasycenie / jasność"></canvas>
+            </div>
+            <div class="ed-color-tabs" id="colorTabs">
+              <button data-model="rgb" class="active">RGB</button>
+              <button data-model="hsv">HSV</button>
+              <button data-model="hsl">HSL</button>
+            </div>
+            <div class="ed-color-sliders" id="colorSliders"></div>
+            <div class="ed-color-row">
+              <label>HEX <input id="hexInput" maxlength="7" spellcheck="false" aria-label="Kod HEX"></label>
+            </div>
+            <div class="ed-color-row">
+              <label>Alpha <input type="range" id="alphaSlider" min="0" max="100" value="100"></label>
+              <span id="alphaLabel">100%</span>
+            </div>
+            <div class="ed-color-lists">
+              <div><small>Ostatnie</small><div class="ed-swatch-grid" id="recentColors"></div></div>
+              <div><small>Ulubione</small><div class="ed-swatch-grid" id="favColors"></div></div>
+            </div>
+          </section>
+
+          <section class="ed-panel ed-layers-panel">
+            <div class="ed-panel-head">
+              <h3>Warstwy</h3>
+              <div class="ed-panel-actions">
+                <button class="ed-icon-btn" id="addLayerBtn" title="Nowa warstwa">＋</button>
+                <button class="ed-icon-btn" id="addGroupBtn" title="Nowa grupa">🗀</button>
+                <button class="ed-icon-btn" id="dupLayerBtn" title="Duplikuj warstwę">⧉</button>
+                <button class="ed-icon-btn" id="delLayerBtn" title="Usuń warstwę">🗑</button>
+              </div>
+            </div>
+            <div class="ed-layer-controls">
+              <label>Krycie <input type="range" id="layerOpacity" min="0" max="100" value="100"></label>
+              <span id="layerOpacityLabel">100%</span>
+              <select id="layerBlend" title="Tryb mieszania">
+                <option value="source-over">Normalny</option>
+                <option value="multiply">Mnożenie</option>
+                <option value="screen">Ekran</option>
+                <option value="overlay">Nakładka</option>
+                <option value="darken">Ciemniejszy</option>
+                <option value="lighten">Jaśniejszy</option>
+              </select>
+            </div>
+            <div class="ed-layer-list" id="layerList" role="listbox" aria-label="Lista warstw"></div>
+            <div class="ed-layer-footer">
+              <button id="mergeDownBtn" title="Scal z warstwą poniżej">Scal w dół</button>
+              <button id="mergeVisibleBtn" title="Scal wszystkie widoczne">Scal widoczne</button>
+              <button id="moveLayerUpBtn" title="Przesuń warstwę wyżej">↑</button>
+              <button id="moveLayerDownBtn" title="Przesuń warstwę niżej">↓</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="ed-statusbar" id="statusbar">
+        <span class="ed-status-msg" id="statusMessage">Gotowy</span>
+        <span id="statusCoords">0, 0</span>
+        <span id="statusSelection"></span>
+        <span id="statusDoc">1024 × 768 px · 96 dpi</span>
+        <span id="statusLayer">Tło</span>
+        <div class="ed-zoom">
+          <button id="zoomOut" title="Pomniejsz">−</button>
+          <input type="range" id="zoomSlider" min="10" max="800" value="100" aria-label="Powiększenie">
+          <button id="zoomIn" title="Powiększ">＋</button>
+          <button id="zoomFit" title="Dopasuj do ekranu">Dopasuj</button>
+          <span id="zoomLabel">100%</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="ed-modal-backdrop" id="modalBackdrop" hidden>
+    <div class="ed-modal" id="modal" role="dialog" aria-modal="true"></div>
+  </div>
+  <div class="ed-toast" id="edToast" hidden role="status"></div>
+  <input type="file" id="fileInput" hidden>
+
+  <script type="module" src="assets/editor/js/main.js"></script>
+</body>
+</html>
