@@ -61,10 +61,13 @@
 .ed-workspace { flex: 1; display: flex; min-height: 0; }
 
 /* Left toolbar */
-.ed-toolbar { width: 50px; flex: none; background: var(--ed-panel); border-right: 1px solid var(--ed-border); padding: 6px 5px; display: grid; grid-template-columns: 1fr; grid-auto-rows: 34px; gap: 3px; overflow-y: auto; align-content: start; scrollbar-width: thin; }
-.ed-tool-btn { background: transparent; border: 1px solid transparent; border-radius: 7px; color: var(--ed-muted); font-size: 17px; display: flex; align-items: center; justify-content: center; padding: 0; position: relative; }
+.ed-toolbar { width: 52px; flex: none; background: var(--ed-panel); border-right: 1px solid var(--ed-border); padding: 6px 5px; display: grid; grid-template-columns: 1fr; grid-auto-rows: 36px; gap: 3px; overflow-y: auto; align-content: start; scrollbar-width: thin; }
+.ed-tool-btn { background: transparent; border: 1px solid transparent; border-radius: 8px; color: var(--ed-muted); display: flex; align-items: center; justify-content: center; padding: 0; position: relative; transition: background .12s ease, color .12s ease, transform .12s ease; }
 .ed-tool-btn:hover { background: var(--ed-hover); color: var(--ed-text); }
+.ed-tool-btn:active { transform: scale(.94); }
+.ed-tool-btn:focus-visible { outline: 2px solid var(--ed-accent2); outline-offset: 1px; }
 .ed-tool-btn.active { background: var(--ed-accent); color: #1b1606; box-shadow: 0 0 0 1px rgba(255,201,61,.35); }
+.ed-tool-icon { width: 21px; height: 21px; display: block; pointer-events: none; flex: none; }
 .ed-tool-sep { height: 1px; background: var(--ed-border); margin: 3px 4px; grid-column: 1/-1; }
 
 /* Center */

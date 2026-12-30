@@ -2,19 +2,20 @@
 import { BRUSH_PRESETS, TIP_SHAPES } from './brush.js';
 import { FILTER_DEFS } from './filters.js';
 import { TOOL_LABELS } from './tools.js';
+import { TOOL_ICONS } from './icons.js';
 import { clamp, escapeHtml, hslToRgb, rgbToHex, rgbToHsl, rgbToHsv } from './utils.js';
 
 const TOOL_GROUPS = [
-  ['brush', '🖌'], ['pencil', '✎'], ['eraser', '⌫'], ['marker', '▰'], ['spray', '⁙'],
-  ['softBrush', '◌'], ['hardBrush', '●'], ['pixelBrush', '▦'],
+  'brush', 'pencil', 'eraser', 'marker', 'spray',
+  'softBrush', 'hardBrush', 'pixelBrush',
   'sep',
-  ['line', '╱'], ['rectangle', '▭'], ['roundedRect', '◫'], ['ellipse', '◯'], ['polygon', '⬠'],
+  'line', 'rectangle', 'roundedRect', 'ellipse', 'polygon',
   'sep',
-  ['bucket', '🪣'], ['eyedropper', '◉'], ['text', 'T'],
+  'bucket', 'eyedropper', 'text',
   'sep',
-  ['blur', '≈'], ['sharpen', '✧'], ['lighten', '☀'], ['darken', '☾'],
+  'blur', 'sharpen', 'lighten', 'darken',
   'sep',
-  ['selectRect', '▣'], ['selectEllipse', '⬭'], ['selectLasso', '⌷'], ['move', '✥'], ['crop', '✂'],
+  'selectRect', 'selectEllipse', 'selectLasso', 'move', 'crop',
 ];
 
 export class EditorUI {
@@ -221,12 +222,12 @@ export class EditorUI {
         bar.appendChild(sep);
         continue;
       }
-      const [id, icon] = entry;
+      const id = entry;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'ed-tool-btn';
       btn.dataset.tool = id;
-      btn.textContent = icon;
+      btn.innerHTML = TOOL_ICONS[id] || '';
       btn.title = `${TOOL_LABELS[id]}`;
       btn.setAttribute('aria-label', TOOL_LABELS[id]);
       btn.addEventListener('click', () => this.tools.setTool(id));
