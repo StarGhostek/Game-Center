@@ -76,6 +76,7 @@
       <a href="#gry" data-nav="gry">🎮 Gry</a>
       <a href="#projekty" data-nav="projekty">🛠️ Projekty</a>
       <a href="#pomysly" data-nav="pomysly">💡 Pomysły</a>
+      <a href="editor.html">🎨 Edytor</a>
     </nav>
   </header>
 
@@ -90,6 +91,7 @@
         <a class="tile" href="#gry" data-nav="gry"><span class="t-emoji">🎮</span><b>Gry</b><span>Tu wkrótce wylądują gry StarAreny.</span></a>
         <a class="tile" href="#projekty" data-nav="projekty"><span class="t-emoji">🛠️</span><b>Projekty</b><span>Większe przedsięwzięcia i budowle.</span></a>
         <a class="tile" href="#pomysly" data-nav="pomysly"><span class="t-emoji">💡</span><b>Pomysły</b><span>Tablica pomysłów — wrzuć własny!</span></a>
+        <a class="tile" href="editor.html"><span class="t-emoji">🎨</span><b>Edytor graficzny</b><span>Warstwy, pędzle, filtry i zapis projektów — twórz grafiki w przeglądarce.</span></a>
       </div>
     </section>
 
@@ -111,11 +113,33 @@
 
     <section class="page" id="page-projekty" hidden>
       <h2 class="page-title">🛠️ Projekty</h2>
-      <p class="page-intro">Tu będą lądować większe projekty StarAreny — strony, narzędzia i inne budowle sceny.</p>
-      <div class="card">
-        <span class="soon-emoji">🚧</span>
-        <h3 style="margin:0 0 10px;font-size:22px">Projekty wkrótce…</h3>
-        <p style="color:var(--muted);line-height:1.65;margin:0;font-weight:700">Na razie strona się rozgrzewa. Pierwsze projekty pojawią się tutaj, gdy będą gotowe do pokazania światu.</p>
+      <p class="page-intro">Tu lądują większe projekty StarAreny — strony, narzędzia i inne budowle sceny.</p>
+      <article class="card" style="display:grid;gap:14px">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <span style="font-size:52px;line-height:1">🎨</span>
+          <div>
+            <span style="display:inline-block;font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--cyan);text-transform:uppercase">Dostępne teraz · Narzędzie webowe</span>
+            <h3 style="margin:4px 0 0;font-size:24px">StarArena Edytor Graficzny</h3>
+          </div>
+        </div>
+        <p style="color:var(--muted);line-height:1.65;margin:0;font-weight:700">Pełnoprawny edytor graficzny w przeglądarce — połączenie GIMP-a, Paintu i Kriti. Rysuj, edytuj zdjęcia, pracuj na niezależnych warstwach, używaj profesjonalnych pędzli i filtrów, a gotowe projekty zapisuj lokalnie.</p>
+        <div class="chips" style="margin-top:0" aria-label="Funkcje edytora">
+          <span class="chip">🖌️ 25 narzędzi i 8 presetów pędzli</span>
+          <span class="chip">🗂️ Warstwy i grupy</span>
+          <span class="chip">✨ 13 filtrów z podglądem</span>
+          <span class="chip">💾 Zapis projektów (IndexedDB)</span>
+          <span class="chip">📤 PNG / JPG / WEBP / JSON</span>
+        </div>
+        <div>
+          <a class="btn" href="editor.html">🎨 Otwórz edytor graficzny →</a>
+        </div>
+      </article>
+      <div class="card" style="margin-top:16px;display:flex;align-items:center;gap:14px;opacity:.85">
+        <span class="soon-emoji" style="margin:0;font-size:36px">🚧</span>
+        <div>
+          <h3 style="margin:0 0 4px;font-size:18px">Więcej projektów wkrótce…</h3>
+          <p style="color:var(--muted);line-height:1.55;margin:0;font-weight:700">Arena się rozbudowuje — kolejne narzędzia i gry pojawią się tutaj, gdy będą gotowe.</p>
+        </div>
       </div>
     </section>
 
