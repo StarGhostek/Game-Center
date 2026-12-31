@@ -23,3 +23,15 @@ Pełnoprawny przeglądarkowy edytor rasteryczny zintegrowany z nawigacją strony
 
 Testy: `npm test` (w tym testy jednostkowe i integracyjne edytora w `tests/editor/`).
 
+## 🦇 Gotham City (`gotham.html`)
+
+Nowy projekt Game Center: interaktywny, fanowski model miasta inspirowany **Batman: Arkham Knight**. Model jest generowany proceduralnie w Canvasie i nie korzysta z oryginalnych zasobów gry.
+
+- `assets/gotham/model.js` — geometria miasta, projekcja 3D, lokalizacje i renderer Canvas.
+- `assets/gotham.js` — sterowanie myszą, klawiaturą, lokalizacjami i eksportem PNG.
+- `assets/gotham.css` — responsywny interfejs projektu.
+- Sześć lokalizacji: City Hall, Wayne Enterprises, Gotham Museum, Wayne Manor, Arkham Asylum i Gotham Bridge.
+- Tryby dzień/noc, deszcz, etykiety, obrót, zoom i zapis aktualnego widoku jako PNG.
+
+Otwórz stronę przez `gotham.html` lub kartę **Gotham City** w sekcji Projekty na `index.html`. Projekt jest niezależny od podglądu The Invasion 2.
+
