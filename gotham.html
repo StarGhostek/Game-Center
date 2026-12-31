@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gotham City — StarArena Game Center</title>
+  <meta name="description" content="Interaktywny, fanowski model miasta Gotham inspirowany Batman: Arkham Knight. Obróć mapę, odkryj lokalizacje i zapisz podgląd PNG.">
+  <meta name="theme-color" content="#080d18">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦇</text></svg>">
+  <link rel="stylesheet" href="assets/game-center.css">
+  <link rel="stylesheet" href="assets/gotham.css">
+</head>
+<body class="gotham-page">
+  <header class="gc-header gotham-header">
+    <a class="gc-brand" href="index.html"><span>⭐</span> STAR<em>ARENA</em></a>
+    <nav aria-label="Nawigacja StarArena">
+      <a href="index.html">Start</a>
+      <a href="hub.html">Pajek Gamer</a>
+      <a href="game-center.html">Game Center</a>
+      <a class="active" href="gotham.html" aria-current="page">🦇 Gotham</a>
+      <a href="editor.html">🎨 Edytor</a>
+    </nav>
+  </header>
+
+  <main class="gotham-main">
+    <section class="gotham-hero">
+      <div>
+        <p class="eyebrow">STARARENA · GAME CENTER · PROJEKT 02</p>
+        <h1>GOTHAM <span>CITY</span></h1>
+        <p>Interaktywny model miasta inspirowany <strong>Batman: Arkham Knight</strong>. Obróć panoramę, przybliż się do lokalizacji i zobacz Gotham o świcie albo w deszczową noc.</p>
+      </div>
+      <div class="gotham-hero-badge" aria-label="Informacje o projekcie">
+        <span>🦇</span>
+        <strong>FAN MODEL 3D</strong>
+        <small>bez zasobów gry</small>
+      </div>
+    </section>
+
+    <div class="gotham-project-bar">
+      <span><b>Game Center</b> / projekty</span>
+      <a href="game-center.html">← The Invasion 2</a>
+      <span class="gotham-project-status">● DOSTĘPNY TERAZ</span>
+    </div>
+
+    <div class="gotham-layout">
+      <aside class="gotham-panel gotham-sidebar" aria-labelledby="gotham-locations-title">
+        <div class="gotham-panel-heading">
+          <div>
+            <p class="eyebrow">MAPA MIASTA</p>
+            <h2 id="gotham-locations-title">Lokalizacje</h2>
+          </div>
+          <span class="gotham-count">06</span>
+        </div>
+        <div id="gotham-locations" class="gotham-locations"></div>
+        <div class="gotham-sidebar-note">
+          <span>⌖</span>
+          <p>Kliknij punkt na mapie albo wybierz lokalizację z listy, aby ją wycentrować.</p>
+        </div>
+      </aside>
+
+      <section class="gotham-panel gotham-viewer" aria-labelledby="gotham-view-title">
+        <div class="gotham-viewer-heading">
+          <div>
+            <p class="eyebrow">INTERAKTYWNY MODEL 3D</p>
+            <h2 id="gotham-view-title">Panorama Gotham</h2>
+          </div>
+          <span id="gotham-mode" class="gotham-mode">NOC · DESZCZ</span>
+        </div>
+
+        <div id="gotham-canvas-wrap" class="gotham-canvas-wrap">
+          <canvas id="gotham-canvas" width="1200" height="750" tabindex="0" aria-label="Interaktywny model miasta Gotham. Przeciągnij, aby obrócić mapę, a kółkiem myszy przybliżyć."></canvas>
+          <div class="gotham-canvas-hint" aria-hidden="true">przeciągnij → obrót&nbsp;&nbsp;·&nbsp;&nbsp;scroll → zoom</div>
+          <div id="gotham-loading" class="gotham-loading">Budowanie Gotham…</div>
+        </div>
+
+        <div class="gotham-toolbar" role="toolbar" aria-label="Sterowanie modelem">
+          <div class="gotham-tool-group" aria-label="Obrót i zoom">
+            <button id="gotham-rotate-left" class="gotham-tool" type="button" title="Obróć w lewo (strzałka w lewo)" aria-label="Obróć w lewo">↶</button>
+            <button id="gotham-rotate-right" class="gotham-tool" type="button" title="Obróć w prawo (strzałka w prawo)" aria-label="Obróć w prawo">↷</button>
+            <button id="gotham-zoom-out" class="gotham-tool" type="button" title="Pomniejsz (-)" aria-label="Pomniejsz">−</button>
+            <button id="gotham-zoom-in" class="gotham-tool" type="button" title="Przybliż (+)" aria-label="Przybliż">+</button>
+          </div>
+          <div class="gotham-tool-group">
+            <button id="gotham-day" class="gotham-tool gotham-tool-wide" type="button" aria-pressed="true" title="Przełącz dzień i noc (N)">☾ Noc</button>
+            <button id="gotham-rain" class="gotham-tool gotham-tool-wide" type="button" aria-pressed="true" title="Przełącz deszcz">☂ Deszcz</button>
+            <button id="gotham-labels" class="gotham-tool gotham-tool-wide" type="button" aria-pressed="true" title="Przełącz etykiety (L)">⌖ Etykiety</button>
+          </div>
+          <div class="gotham-tool-group">
+            <button id="gotham-reset" class="gotham-tool gotham-tool-wide" type="button" title="Resetuj widok (R)">↺ Reset</button>
+            <button id="gotham-export" class="gotham-tool gotham-tool-wide gotham-export" type="button" title="Zapisz aktualny widok jako PNG">↓ PNG</button>
+          </div>
+        </div>
+        <p id="gotham-status" class="gotham-status" role="status" aria-live="polite">Gotowe. Wybierz lokalizację lub eksploruj panoramę.</p>
+      </section>
+    </div>
+
+    <section id="gotham-info" class="gotham-panel gotham-info" aria-labelledby="gotham-info-title">
+      <div class="gotham-info-title-wrap">
+        <p id="gotham-info-kicker" class="eyebrow">PRZEWODNIK PO MIEŚCIE</p>
+        <h2 id="gotham-info-title">Wybierz lokalizację</h2>
+      </div>
+      <p id="gotham-info-description">Sześć charakterystycznych miejsc Gotham czeka na odkrycie. Model jest stylizowaną, fanowską interpretacją — nie jest to odwzorowanie oryginalnych zasobów gry.</p>
+      <div id="gotham-info-meta" class="gotham-info-meta"></div>
+    </section>
+
+    <section class="gotham-notes" aria-label="Informacje o projekcie">
+      <div>
+        <h2>O projekcie</h2>
+        <p>Proceduralny model powstaje w przeglądarce z prostych brył 3D. Nie wymaga instalacji, konta ani pobierania plików gry.</p>
+      </div>
+      <div>
+        <h2>Sterowanie</h2>
+        <p>Mysz: przeciągnij i scroll. Klawiatura: strzałki obracają, <kbd>+</kbd>/<kbd>−</kbd> zmieniają zoom, <kbd>N</kbd> zmienia porę dnia, <kbd>L</kbd> etykiety, <kbd>R</kbd> reset.</p>
+      </div>
+      <div>
+        <h2>Fanowski projekt</h2>
+        <p>Inspiracja Batman: Arkham Knight. To niezależna praca StarArena i niezawierająca oryginalnych materiałów z gry.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gc-footer">StarArena · Game Center · Gotham City<br><a href="index.html#projekty">Wróć do listy projektów →</a></footer>
+  <script type="module" src="assets/gotham.js"></script>
+</body>
+</html>
